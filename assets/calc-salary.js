@@ -33,9 +33,12 @@
     var n = Math.max(1, Math.min(11, Math.round(family || 1)));
     var idx = n - 1;
 
-    // 1,000만원 초과: 별표 2의 계산식
-    if (monthly > 10000000) {
+    // 1,000만원 이상: 별표 2의 「10,000천원인 경우의 해당 세액」과 초과 구간 계산식
+    if (monthly >= 10000000) {
       var base = WT.at10m[idx];
+      // 표의 마지막 행은 9,980천원 이상 10,000천원 미만이라, 딱 10,000천원은 별표 2가 따로 적은
+      // 「10,000천원」 금액을 그대로 씁니다.
+      if (monthly === 10000000) return base;
       var k = monthly / 1000; // 천원 단위
       var bands = WT.above;
       for (var i = 0; i < bands.length; i++) {

@@ -1,15 +1,24 @@
 /*!
  * 파킹통장·예적금 세후 이자 계산 — 2026년 기준
- * 구간별 차등금리(최대 3구간), 일할 단리 / 월복리, 이자소득세 15.4%·세금우대 9.5%·비과세
+ * 구간별 차등금리(최대 3구간), 일할 단리 / 월복리
+ * 이자소득세 15.4% · 조합등예탁금 1.4%·5.9%(2026년 가입분) · 비과세
  */
 (function () {
   "use strict";
 
   var M = null;
 
+  /**
+   * 과세 유형 (2026년 12월 현행)
+   * - general: 소득세 14% + 지방소득세 1.4%
+   * - coop14 : 조합등예탁금(조특법 제89조의3) — 소득세 0%, 농특세 1.4% (2025년까지 가입분, 요건 충족 2026~2028년 가입분)
+   * - coop59 : 조합등예탁금 요건 밖 2026년 가입분 — 소득세 5%, 농특세 0.9% (지방소득세 없음)
+   * - exempt : 비과세종합저축 등 — 0%
+   */
   var TAX = {
     general: { label: "일반과세", rate: 0.154, income: 0.14, local: 0.014 },
-    preferred: { label: "세금우대", rate: 0.095, income: 0.09, agri: 0.005 },
+    coop14: { label: "조합 예탁금(비과세)", rate: 0.014, income: 0, agri: 0.014 },
+    coop59: { label: "조합 예탁금(5% 분리과세)", rate: 0.059, income: 0.05, agri: 0.009 },
     exempt: { label: "비과세", rate: 0, income: 0 }
   };
 
@@ -86,9 +95,10 @@
     if (taxKey === "general") {
       incomeTax = M.trunc10(gross * taxDef.income);
       localTax = M.trunc10(incomeTax * 0.1);
-    } else if (taxKey === "preferred") {
-      incomeTax = M.trunc10(gross * taxDef.income);
-      agriTax = M.trunc10(gross * taxDef.agri);
+    } else if (taxDef.income || taxDef.agri) {
+      // 조합등예탁금: 소득세와 농특세를 따로 계산하고 지방소득세는 부과하지 않습니다.
+      incomeTax = M.trunc10(gross * (taxDef.income || 0));
+      agriTax = M.trunc10(gross * (taxDef.agri || 0));
     }
     var tax = incomeTax + localTax + agriTax;
     var net = gross - tax;

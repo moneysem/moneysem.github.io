@@ -98,9 +98,12 @@
       return { error: "dates" };
     }
 
-    var workDays = Math.floor((leave - hire) / DAY) + 1; // 입사일~퇴사일 포함
-    var start3 = addMonthsUTC(leave, -3);
-    var end3 = leave - DAY;
+    var workDays = Math.floor((leave - hire) / DAY) + 1; // 입사일~퇴사일(마지막 근무일) 포함
+    // 평균임금 산정기간 = 퇴직일(마지막 근무일의 다음 날) 이전 3개월을 민법 제160조에 따라 역산
+    // 예) 마지막 근무일 12.30 → 퇴직일 12.31 → 산정기간 9.30~12.30 (고용노동부 기준)
+    var retireDay = leave + DAY;
+    var start3 = addMonthsUTC(retireDay, -3);
+    var end3 = leave;
     var days3 = Math.floor((end3 - start3) / DAY) + 1;
 
     var payTotal3 = pay3 + bonus * (3 / 12) + leavePay * (3 / 12);
