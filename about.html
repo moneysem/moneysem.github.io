@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>사이트 소개 | 머니셈</title>
+<meta name="description" content="머니셈은 2026년 최신 요율과 세법 원문을 근거로 연봉 실수령액, 파킹통장 이자, 대출 이자, 퇴직금을 계산하는 무료 도구입니다. 계산 원칙과 업데이트 정책을 소개합니다." />
+<link rel="canonical" href="https://moneysem.github.io/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="머니셈" />
+<meta property="og:title" content="사이트 소개 — 머니셈" />
+<meta property="og:url" content="https://moneysem.github.io/about.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://moneysem.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="parking.html">예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </nav>
+    <a class="head-cta" href="rates.html">2026 요율표</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>›</span>사이트 소개</nav>
+
+  <header class="page-head">
+    <span class="eyebrow">소개</span>
+    <h1>숫자를 대충 넘기지 않는 계산기를 만들고 있습니다</h1>
+    <p class="lede">머니셈은 월급·이자·대출·퇴직금처럼 매달 확인하게 되는 돈의 숫자를, 최신 법령과 원문 자료에 맞춰 계산해 주는 무료 도구 모음입니다.</p>
+  </header>
+
+  <section class="prose" style="margin-top:0">
+    <div class="card">
+      <h2>왜 만들었나</h2>
+      <p>
+        같은 연봉을 넣어도 계산기마다 실수령액이 수만 원씩 다르게 나오는 일이 흔합니다. 이유는 대부분 두 가지입니다.
+        첫째, 4대보험 요율과 국민연금 상·하한이 개정되었는데 계산기가 예전 값을 쓰고 있는 경우입니다.
+        둘째, 소득세를 간이세액표가 아니라 추정식으로 계산하는 경우입니다. 머니셈은 이 두 가지를 정면으로 다뤘습니다.
+      </p>
+      <p>
+        국민연금은 2026년 7월부터 기준소득월액 상한이 659만 원으로 올랐고, 건강보험료율은 7.19%가 되었습니다.
+        소득세는 소득세법 시행령 별표 2의 <strong>2026년 2월 27일 개정 근로소득 간이세액표</strong>를 그대로 조회합니다.
+        표에 있는 646개 급여 구간과 1~11명 가족 구간의 금액을 계산기가 직접 읽어 쓰기 때문에, 급여명세서와 같은 값이 나옵니다.
+      </p>
+
+      <h2>세 가지 원칙</h2>
+      <h3>1. 원문을 먼저 본다</h3>
+      <p>요율과 세율은 블로그 요약이 아니라 법령 원문·공단 안내·고시를 확인해 반영합니다. 각 계산기 페이지 아래에 근거 조문과 출처를 적어 두었습니다.</p>
+      <h3>2. 계산 과정을 숨기지 않는다</h3>
+      <p>결과 숫자만 보여 주면 틀렸을 때 확인할 방법이 없습니다. 머니셈은 수식, 적용 요율, 구간별 내역, 주의사항을 함께 보여 주고, 계산에 반영하지 않은 항목(중도상환수수료, 특별소득공제 등)도 명시합니다.</p>
+      <h3>3. 입력값을 저장하지 않는다</h3>
+      <p>모든 계산은 사용자의 브라우저 안에서 자바스크립트로만 처리됩니다. 연봉·대출금액 같은 입력값은 서버로 전송되지 않고 어디에도 저장되지 않습니다.</p>
+
+      <h2>제공하는 계산기</h2>
+      <ul>
+        <li><a href="salary.html">연봉 실수령액 계산기</a> — 4대보험과 간이세액표 기반 소득세, 비과세·부양가족·자녀 반영</li>
+        <li><a href="parking.html">파킹통장·예적금 세후 이자 계산기</a> — 구간별 차등금리 3단, 일할 단리·월복리, 세금 3종</li>
+        <li><a href="loan.html">대출 이자 계산기</a> — 원리금균등·원금균등·만기일시, 연차별·월별 상환 스케줄</li>
+        <li><a href="severance.html">퇴직금 계산기</a> — 평균임금, 근속연수공제·환산급여공제, 퇴직소득세</li>
+        <li><a href="rates.html">2026 요율·세율표</a> — 위 계산기가 쓰는 모든 숫자와 근거</li>
+      </ul>
+
+      <h2>업데이트 정책</h2>
+      <p>
+        요율·세법 개정이 확인되면 계산기와 요율표를 함께 갱신하고, 각 페이지의 ‘최근 업데이트’ 날짜를 바꿉니다.
+        매년 1월에는 건강보험료율·국민연금 요율 고시를, 2월에는 근로소득 간이세액표 개정을 확인합니다.
+        7월에는 국민연금 기준소득월액 상·하한 변경을 반영합니다.
+      </p>
+
+      <h2>한계와 면책</h2>
+      <p>
+        머니셈의 계산 결과는 참고용이며 법적 효력이 없습니다. 회사의 급여 규정, 금융기관의 상품 약관, 개인의 공제 항목에 따라 실제 금액은 달라질 수 있습니다.
+        세금 신고나 계약 판단이 필요한 경우 국세청(126), 고용노동부(1350), 금융기관 상담을 함께 이용하시기 바랍니다.
+      </p>
+
+      <p class="mt-24">문의나 오류 신고는 <a href="contact.html">문의 페이지</a>에서 받습니다. 계산 결과가 이상하다고 느껴지면 계산기 이름과 입력값을 함께 보내 주시면 확인해 드립니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+      <p>연봉 실수령액, 파킹통장·예적금 이자, 대출 이자, 퇴직금을 2026년 기준 요율과 세법으로 계산하는 무료 도구입니다. 모든 계산은 사용자의 브라우저 안에서만 이루어지며 입력값을 저장하거나 전송하지 않습니다.</p>
+    </div>
+    <div class="foot-col">
+      <h3>계산기</h3>
+      <a href="parking.html">파킹통장·예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </div>
+    <div class="foot-col">
+      <h3>사이트</h3>
+      <a href="rates.html">2026 요율·세율표</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="thisYear">2026</span> 머니셈. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+    <span>기준: 2026년 12월 · 최근 업데이트 2026-12-14</span>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

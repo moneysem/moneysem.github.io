@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>대출 이자 계산기 2026 | 원리금균등·원금균등·만기일시 상환 스케줄 — 머니셈</title>
+<meta name="description" content="대출금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시 세 방식의 월 상환액, 총 이자, 총 상환금액과 연차별·월별 상환 스케줄을 한 번에 비교합니다." />
+<meta name="keywords" content="대출 이자 계산기, 원리금균등, 원금균등, 만기일시, 주택담보대출 이자, 총 이자 계산" />
+<link rel="canonical" href="https://moneysem.github.io/loan.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="머니셈" />
+<meta property="og:title" content="대출 이자 계산기 — 상환방식별 총 이자 비교" />
+<meta property="og:description" content="원리금균등·원금균등·만기일시를 같은 조건에서 비교하고 월별 상환 스케줄까지 확인하세요." />
+<meta property="og:url" content="https://moneysem.github.io/loan.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://moneysem.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자 계산기",
+  "url": "https://moneysem.github.io/loan.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "대출금액·연이자율·기간·상환방식으로 월 상환액과 총 이자, 회차별 상환 스케줄을 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "원리금균등과 원금균등 중 무엇이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "총 이자는 원금균등이 적고, 초기 부담은 원리금균등이 가볍습니다. 원금균등은 첫 회 상환액이 가장 크고 매달 줄어들며, 원리금균등은 매달 같은 금액을 냅니다. 1억 원·연 4.5%·30년이면 총 이자가 원리금균등 8,240만 원, 원금균등 6,769만 원으로 약 1,472만 원 차이납니다."}},
+    {"@type": "Question", "name": "만기일시는 언제 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 이자만 내고 만기에 원금을 한꺼번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금을 마련할 계획이 있어야 합니다. 1억 원·연 4.5%·30년이면 총 이자가 1억 3,500만 원입니다."}},
+    {"@type": "Question", "name": "금리가 오르면 상환액이 어떻게 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "변동금리라면 금리가 오를 때 상환액이 늘거나 만기가 늘어납니다. 1억 원·30년 원리금균등에서 연 4.5%는 월 506,685원, 연 5.5%는 월 약 567,789원으로 약 6만 원 늘어납니다."}},
+    {"@type": "Question", "name": "중도상환수수료도 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 원리금과 이자만 계산합니다. 중도상환수수료(보통 상환금액의 0.7~1.4%, 3년 경과 후 면제)와 인지세, 근저당 설정비는 별도이므로 금융기관의 상환 예정금액 안내를 함께 확인하세요."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="parking.html">예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </nav>
+    <a class="head-cta" href="rates.html">2026 요율표</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>›</span>대출 이자 계산기</nav>
+
+  <header class="page-head">
+    <span class="eyebrow">대출 · 상환</span>
+    <h1>대출 이자 계산기</h1>
+    <p class="lede">같은 대출도 상환방식에 따라 총 이자가 수천만 원 달라집니다. 금액·금리·기간을 넣고 원리금균등·원금균등·만기일시를 같은 조건에서 비교해 보세요. 월별 상환 스케줄까지 전부 보여 드립니다.</p>
+    <p class="updated">계산 기준: 원 단위 반올림, 마지막 회차 잔액 정리 · 최근 업데이트 2026-12-14</p>
+  </header>
+
+  <div class="calc-grid">
+    <section class="card" id="loanCalc" aria-label="대출 조건 입력">
+      <div class="card-title">대출 조건 <span class="badge">3가지 상환방식</span></div>
+
+      <div class="field">
+        <label for="amount">대출금액 (만원)</label>
+        <div class="input-wrap">
+          <input id="amount" type="text" inputmode="numeric" data-comma value="10,000" autocomplete="off" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="chips" role="group" aria-label="대출금액 빠른 선택">
+          <button type="button" class="chip" data-target="amount" data-value="3000">3,000만</button>
+          <button type="button" class="chip" data-target="amount" data-value="10000" aria-pressed="true">1억</button>
+          <button type="button" class="chip" data-target="amount" data-value="30000">3억</button>
+          <button type="button" class="chip" data-target="amount" data-value="50000">5억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">연 이자율 (%)</label>
+        <div class="input-wrap">
+          <input id="rate" type="text" inputmode="decimal" value="4.5" autocomplete="off" />
+          <span class="unit">%</span>
+        </div>
+        <div class="chips" role="group" aria-label="금리 빠른 선택">
+          <button type="button" class="chip" data-target="rate" data-value="3.5">3.5%</button>
+          <button type="button" class="chip" data-target="rate" data-value="4.5" aria-pressed="true">4.5%</button>
+          <button type="button" class="chip" data-target="rate" data-value="5.5">5.5%</button>
+          <button type="button" class="chip" data-target="rate" data-value="6.5">6.5%</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="term">기간</label>
+          <div class="input-wrap">
+            <input id="term" type="text" inputmode="numeric" value="30" autocomplete="off" />
+            <span class="unit" id="termUnitLabel">년</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="termUnit">기간 단위</label>
+          <div class="input-wrap">
+            <select id="termUnit" style="flex:1;border:0;background:transparent;font-family:inherit;font-size:.98rem;font-weight:700;outline:none">
+              <option value="year" selected>년</option>
+              <option value="month">개월</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="기간 빠른 선택">
+        <button type="button" class="chip" data-target="term" data-value="5">5년</button>
+        <button type="button" class="chip" data-target="term" data-value="10">10년</button>
+        <button type="button" class="chip" data-target="term" data-value="20">20년</button>
+        <button type="button" class="chip" data-target="term" data-value="30" aria-pressed="true">30년</button>
+      </div>
+
+      <div class="field mt-16">
+        <span class="field-label">상환 방식</span>
+        <div class="seg-group" role="radiogroup" aria-label="상환 방식">
+          <label class="seg"><input type="radio" name="method" value="equal" checked />원리금균등<small>매달 같은 금액</small></label>
+          <label class="seg"><input type="radio" name="method" value="principal" />원금균등<small>매달 원금 동일</small></label>
+          <label class="seg"><input type="radio" name="method" value="maturity" />만기일시<small>이자만 납부</small></label>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>이자 계산은 원 단위로 처리합니다.</b> 실제 금융기관은 일수 계산(1년 365일 또는 360일)과 중도상환수수료를 별도로 적용하므로 수천 원 단위 차이가 날 수 있습니다.
+      </div>
+    </section>
+
+    <aside class="card result-card" aria-label="계산 결과" aria-live="polite">
+      <div class="result-hero">
+        <div class="result-label"><span id="lFirstLabel">매월 상환액</span> <button type="button" class="copy-btn" data-copy-result>결과 복사</button></div>
+        <div class="result-value"><span id="lFirst">0</span><span class="won">원</span></div>
+        <div class="result-sub" id="lFirstSub">&nbsp;</div>
+      </div>
+
+      <div class="bar" id="lBar" aria-hidden="true"><span class="b2" style="width:55%"></span><span class="b1" style="width:45%"></span></div>
+      <div class="bar-legend"><span><i style="background:#07936a"></i>원금</span><span><i style="background:#1b5cff"></i>이자</span></div>
+
+      <dl class="kv">
+        <div class="kv-row"><dt>총 상환금액</dt><dd id="lTotal">0원</dd></div>
+        <div class="kv-row"><dt>총 이자</dt><dd id="lInterest">0원</dd></div>
+        <div class="kv-row"><dt>총 원금</dt><dd id="lPrincipal">0원</dd></div>
+        <div class="kv-row"><dt>평균 월 상환액</dt><dd id="lAvg">0원</dd></div>
+        <div class="kv-row"><dt>기간·금리</dt><dd id="lMonths">-</dd></div>
+      </dl>
+      <div class="note" id="lNote"></div>
+
+      
+    </aside>
+  </div>
+
+  <section class="card mt-24" aria-label="상환 스케줄">
+    <div class="card-title">연차별 상환 요약 <span class="badge">회차별 상세</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-fit">
+        <thead><tr><th>구간</th><th>상환 원금</th><th>이자</th><th>합계</th><th>잔액</th></tr></thead>
+        <tbody id="yearlyBody"></tbody>
+      </table>
+    </div>
+
+    <button type="button" class="btn btn-ghost btn-block mt-16" id="toggleSchedule" aria-expanded="false" aria-controls="monthlyWrap">월별 상환 내역 모두 보기</button>
+    <div id="monthlyWrap" hidden>
+      <div class="tbl-wrap tbl-scroll">
+        <table class="tbl tbl-fit">
+          <thead><tr><th>회차</th><th>상환액</th><th>원금</th><th>이자</th><th>잔액</th></tr></thead>
+          <tbody id="monthlyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <div class="card">
+      <h2>상환방식 세 가지, 총 이자가 이렇게 달라집니다</h2>
+      <p>
+        대출 이자는 <strong>남은 원금 × 월 이자율</strong>로 매달 계산합니다. 원금을 빨리 갚을수록 이자가 줄어들기 때문에, 같은 금리·기간이라도
+        원금을 언제 갚는지에 따라 총 이자가 크게 달라집니다.
+      </p>
+      <span class="formula">원리금균등  월 상환액 = 대출금 × 월이자율 ÷ (1 − (1 + 월이자율)^−개월수)
+원금균등    월 원금 = 대출금 ÷ 개월수,  월 이자 = 남은 원금 × 월이자율
+만기일시    월 이자 = 대출금 × 월이자율  (만기에 원금 전액 상환)
+월이자율 = 연이자율 ÷ 12</span>
+
+      <h3>1억 원 · 연 4.5% · 30년으로 비교하면</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>상환방식</th><th>첫 회 상환액</th><th>총 이자</th><th>총 상환금액</th></tr></thead>
+          <tbody>
+            <tr><th>원리금균등</th><td>506,685원</td><td>82,406,712원</td><td>182,406,712원</td></tr>
+            <tr><th>원금균등</th><td>652,778원</td><td>67,687,500원</td><td>167,687,500원</td></tr>
+            <tr><th>만기일시</th><td>375,000원</td><td>135,000,000원</td><td>235,000,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        초기 부담이 가장 가벼운 것은 만기일시, 가장 무거운 것은 원금균등입니다. 반대로 총 이자는 원금균등이 가장 적고 만기일시가 가장 많습니다.
+        원리금균등은 매달 같은 금액을 내 편하지만, 초기 상환액 중 이자 비중이 커서 원금이 천천히 줄어듭니다.
+      </p>
+
+      <h3>금리가 1%포인트 오르면</h3>
+      <p>
+        1억 원·30년 원리금균등 기준으로 연 4.5%는 월 506,685원, 연 5.5%는 월 약 567,789원으로 한 달에 6만 원 남짓 늘어납니다.
+        변동금리 대출이라면 금리 상승 폭만큼 총 이자가 함께 커지므로, 여유 자금이 생길 때 중도상환수수료 면제 기간을 확인해 원금을 갚는 것이 효과적입니다.
+      </p>
+
+      <h3>계산에 포함되지 않는 비용</h3>
+      <ul>
+        <li>중도상환수수료: 보통 상환금액의 0.7~1.4%, 대출 후 3년이 지나면 면제되는 경우가 많습니다.</li>
+        <li>인지세·근저당권 설정비·말소비용 등 부대비용</li>
+        <li>일수 계산 방식 차이: 금융기관은 1년을 365일 또는 360일로 보고 일할 계산할 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="faq-card">
+      <h2>자주 묻는 질문</h2>
+      <details class="qa" open>
+        <summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+        <div class="a">
+          <p>총 이자는 원금균등이 적고 초기 부담은 원리금균등이 가볍습니다. 1억 원·연 4.5%·30년이면 총 이자가 원리금균등 8,240만 원, 원금균등 6,769만 원으로 약 1,472만 원 차이납니다. 다만 원금균등은 첫 회 상환액이 65만 원대로 부담이 크므로, 당장의 현금 흐름과 총 이자 중 무엇을 우선할지로 고르면 됩니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>만기일시는 언제 쓰나요?</summary>
+        <div class="a">
+          <p>매달 이자만 내고 만기에 원금을 한꺼번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금을 마련할 계획이 있어야 합니다. 1억 원·연 4.5%·30년이면 총 이자가 1억 3,500만 원으로 원리금균등의 1.6배가 넘습니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>금리가 오르면 상환액이 어떻게 바뀌나요?</summary>
+        <div class="a">
+          <p>변동금리라면 금리가 오를 때 상환액이 늘거나 만기가 늘어납니다. 1억 원·30년 원리금균등에서 연 4.5%는 월 506,685원, 연 5.5%는 월 약 567,789원입니다. 고정금리와 변동금리의 차이를 같은 금액으로 비교해 보려면 금리 칸만 바꿔 계산하면 됩니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>중도상환수수료도 계산되나요?</summary>
+        <div class="a">
+          <p>이 계산기는 원리금과 이자만 계산합니다. 중도상환수수료와 인지세, 근저당 설정비는 포함되지 않으므로 금융기관의 상환 예정금액 안내를 함께 확인하세요.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="rel-card" href="parking.html">파킹통장·예적금 이자<span>구간별 금리 세후 이자</span></a>
+      <a class="rel-card" href="salary.html">연봉 실수령액<span>대출 상환 여력 확인</span></a>
+      <a class="rel-card" href="severance.html">퇴직금 계산기<span>상환 재원 계산</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+      <p>연봉 실수령액, 파킹통장·예적금 이자, 대출 이자, 퇴직금을 2026년 기준 요율과 세법으로 계산하는 무료 도구입니다. 모든 계산은 사용자의 브라우저 안에서만 이루어지며 입력값을 저장하거나 전송하지 않습니다.</p>
+    </div>
+    <div class="foot-col">
+      <h3>계산기</h3>
+      <a href="parking.html">파킹통장·예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </div>
+    <div class="foot-col">
+      <h3>사이트</h3>
+      <a href="rates.html">2026 요율·세율표</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="thisYear">2026</span> 머니셈. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+    <span>기준: 2026년 12월 · 최근 업데이트 2026-12-14</span>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/calc-loan.js" defer></script>
+</body>
+</html>

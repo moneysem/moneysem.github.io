@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>파킹통장 이자 계산기 2026 | 구간별 금리·세후 이자 — 머니셈</title>
+<meta name="description" content="파킹통장·예적금 이자를 구간별 차등금리(예: 50만 원까지 7%, 500만 원까지 2.8%, 초과분 0.1%)로 계산합니다. 세전·세후 이자, 이자소득세 15.4%, 실효 연이율, 구간별 이자 내역까지 한 번에 확인하세요." />
+<meta name="keywords" content="파킹통장 이자 계산기, 구간별 금리, 예적금 세후 이자, 실효금리, 이자소득세 15.4%, 우대금리 한도" />
+<link rel="canonical" href="https://moneysem.github.io/parking.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="머니셈" />
+<meta property="og:title" content="파킹통장 이자 계산기 — 구간별 금리·세후 이자" />
+<meta property="og:description" content="최고금리가 전액에 붙지 않는 상품도 정확하게. 구간별 금리를 넣고 실제 세후 이자를 확인하세요." />
+<meta property="og:url" content="https://moneysem.github.io/parking.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://moneysem.github.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "파킹통장·예적금 세후 이자 계산기",
+  "url": "https://moneysem.github.io/parking.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "구간별 차등금리를 반영해 파킹통장·예적금의 세전·세후 이자와 실효 연이율을 계산합니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "최고금리를 전액에 곱하면 왜 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "우대금리는 보통 일정 금액까지에만 적용됩니다. 500만 원까지 연 3%, 초과분 연 1%인 상품에 2,000만 원을 넣으면 전체 금리는 1.5%로 떨어집니다. 전액에 최고금리를 곱하면 이자를 실제보다 크게 보게 됩니다."}},
+    {"@type": "Question", "name": "세후 이자는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "세전 이자에서 일반과세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺍니다. 조합원 예탁금 등 세금우대는 9.5%, 비과세종합저축은 0%입니다. 이자 2,000만 원을 넘으면 종합과세 대상이 될 수 있습니다."}},
+    {"@type": "Question", "name": "파킹통장 이자는 어떻게 지급되나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 매일의 최종잔액에 약정금리를 일할 계산해 모아 두었다가 월 1회 지급합니다. 지급받은 이자가 잔액에 남으면 다음 달부터 이자에 이자가 붙는 작은 복리 효과가 생깁니다."}},
+    {"@type": "Question", "name": "예금자보호는 얼마까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "은행·저축은행 모두 금융회사별로 원금과 소정의 이자를 합쳐 1인당 1억 원까지 보호됩니다. 1억 원을 넘는 금액은 금융회사를 나눠 예치하는 것이 안전합니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="parking.html">예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </nav>
+    <a class="head-cta" href="rates.html">2026 요율표</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>›</span>파킹통장·예적금 이자 계산기</nav>
+
+  <header class="page-head">
+    <span class="eyebrow">예적금 · 이자</span>
+    <h1>파킹통장·예적금 세후 이자 계산기</h1>
+    <p class="lede">“50만 원까지 연 7%, 500만 원까지 연 2.8%, 초과분 연 0.1%”처럼 금액마다 금리가 다른 상품을 그대로 계산합니다. 실제 적용되는 실효 연이율과 세후 이자를 구간별로 확인하세요.</p>
+    <p class="updated">적용 기준: 이자소득세 15.4% · 세금우대 9.5% · 비과세 0% · 최근 업데이트 2026-12-14</p>
+  </header>
+
+  <div class="calc-grid">
+    <section class="card" id="parkingCalc" aria-label="예적금 이자 입력">
+      <div class="card-title">예치 조건 <span class="badge">구간 3단</span></div>
+
+      <div class="field">
+        <label for="principal">예치 금액 (만원)</label>
+        <div class="input-wrap">
+          <input id="principal" type="text" inputmode="numeric" data-comma value="1,000" autocomplete="off" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="chips" role="group" aria-label="예치 금액 빠른 선택">
+          <button type="button" class="chip" data-target="principal" data-value="500">500만</button>
+          <button type="button" class="chip" data-target="principal" data-value="1000" aria-pressed="true">1,000만</button>
+          <button type="button" class="chip" data-target="principal" data-value="3000">3,000만</button>
+          <button type="button" class="chip" data-target="principal" data-value="5000">5,000만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="months">예치 기간 (개월)</label>
+        <div class="input-wrap">
+          <input id="months" type="text" inputmode="numeric" value="12" autocomplete="off" />
+          <span class="unit">개월</span>
+        </div>
+        <div class="chips" role="group" aria-label="기간 빠른 선택">
+          <button type="button" class="chip" data-target="months" data-value="1">1개월</button>
+          <button type="button" class="chip" data-target="months" data-value="3">3개월</button>
+          <button type="button" class="chip" data-target="months" data-value="6">6개월</button>
+          <button type="button" class="chip" data-target="months" data-value="12" aria-pressed="true">12개월</button>
+          <button type="button" class="chip" data-target="months" data-value="24">24개월</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">이자 계산 방식</span>
+        <div class="seg-group two" role="radiogroup" aria-label="이자 계산 방식">
+          <label class="seg"><input type="radio" name="periodType" value="simple" checked />일할 단리<small>예적금 만기 일시 지급</small></label>
+          <label class="seg"><input type="radio" name="periodType" value="compound" />월복리<small>파킹통장 월 이자 재예치</small></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">구간별 금리 <span class="opt">(상품 안내의 금액 구간 그대로)</span></span>
+        <div class="tier-box">
+          <div class="tier-row">
+            <div class="field">
+              <label class="tier-label" for="limit1"><span class="n">1</span>상한 금액</label>
+              <div class="input-wrap sm"><input id="limit1" type="text" inputmode="numeric" data-comma value="50" autocomplete="off" /><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <label class="tier-label" for="rate1">연 금리</label>
+              <div class="input-wrap sm"><input id="rate1" type="text" inputmode="decimal" value="7" autocomplete="off" /><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="tier-row">
+            <div class="field">
+              <label class="tier-label" for="limit2"><span class="n">2</span>상한 금액</label>
+              <div class="input-wrap sm"><input id="limit2" type="text" inputmode="numeric" data-comma value="500" autocomplete="off" /><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <label class="tier-label" for="rate2">연 금리</label>
+              <div class="input-wrap sm"><input id="rate2" type="text" inputmode="decimal" value="2.8" autocomplete="off" /><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="tier-row">
+            <div class="field">
+              <label class="tier-label"><span class="n">3</span>2구간 초과분</label>
+              <div class="input-wrap sm" style="background:#f1f4f9"><input type="text" value="제한 없음" disabled style="text-align:left;font-size:.9rem;font-weight:600;color:#75849c" /></div>
+            </div>
+            <div class="field">
+              <label class="tier-label" for="rate3">연 금리</label>
+              <div class="input-wrap sm"><input id="rate3" type="text" inputmode="decimal" value="0.1" autocomplete="off" /><span class="unit">%</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="hint">금리가 하나뿐인 상품은 1구간 상한에 예치금 이상을, 2구간은 0을 넣고 1구간 금리만 입력하면 됩니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">과세 유형</span>
+        <div class="seg-group" role="radiogroup" aria-label="과세 유형">
+          <label class="seg"><input type="radio" name="taxType" value="general" checked />일반과세<small>15.4%</small></label>
+          <label class="seg"><input type="radio" name="taxType" value="preferred" />세금우대<small>9.5%</small></label>
+          <label class="seg"><input type="radio" name="taxType" value="exempt" />비과세<small>0%</small></label>
+        </div>
+        <p class="hint">세금우대는 조합원 예탁금 등 일부 상품, 비과세는 비과세종합저축 등 대상자에 한합니다.</p>
+      </div>
+
+      <div class="note warn" id="pWarn" hidden></div>
+    </section>
+
+    <aside class="card result-card" aria-label="계산 결과" aria-live="polite">
+      <div class="result-hero">
+        <div class="result-label">세후 이자 <button type="button" class="copy-btn" data-copy-result>결과 복사</button></div>
+        <div class="result-value"><span id="pNet">0</span><span class="won">원</span></div>
+        <div class="result-sub" id="pNetSub">&nbsp;</div>
+      </div>
+
+      <dl class="kv">
+        <div class="kv-row"><dt>세전 이자</dt><dd id="pGross">0원</dd></div>
+        <div class="kv-row minus"><dt>세금<small id="pTaxDetail">일반과세</small></dt><dd id="pTax">0원</dd></div>
+        <div class="kv-row plus"><dt>만기 수령액<small>원금 + 세후 이자</small></dt><dd id="pMaturity">0원</dd></div>
+      </dl>
+
+      <div class="card-title mt-24" style="margin-bottom:10px">이 상품의 실제 수익률</div>
+      <dl class="kv" style="margin-top:0">
+        <div class="kv-row"><dt>실효 연이율 (세전)<small>구간 금리를 전액 기준으로 환산</small></dt><dd id="pEffGross">0%</dd></div>
+        <div class="kv-row"><dt>실효 연이율 (세후)</dt><dd id="pEffNet">0%</dd></div>
+        <div class="kv-row"><dt>하루 이자 (세전)</dt><dd id="pPerDay">0원</dd></div>
+        <div class="kv-row"><dt>월평균 세후 이자</dt><dd id="pPerMonth">0원</dd></div>
+        <div class="kv-row"><dt>계산 일수</dt><dd id="pDays">365일</dd></div>
+      </dl>
+
+      <div class="card-title mt-24" style="margin-bottom:6px">구간별 이자</div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl-mid">
+          <thead><tr><th>적용 구간</th><th>적용 금액</th><th>금리</th><th>세전 이자</th></tr></thead>
+          <tbody id="pTierTable"></tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        일할 단리는 구간별 금액 × 연이율 × 일수 ÷ 365로 계산합니다(1개월은 30.42일로 환산). 실제 은행은 매일의 최종잔액과 약정 일수로 정산하므로 몇 원 단위 차이가 날 수 있습니다.
+      </div>
+    </aside>
+  </div>
+
+  <section class="prose">
+    <div class="card">
+      <h2>구간별 금리, 왜 따로 계산해야 할까</h2>
+      <p>
+        파킹통장 광고에 적힌 <strong>“연 7%”</strong>는 대개 50만 원까지만 적용됩니다. 1,000만 원을 넣으면 나머지 950만 원은 2.8%나 0.1% 같은
+        다른 금리로 계산되기 때문에, 광고 금리를 전액에 곱하면 실제보다 큰 이자를 기대하게 됩니다. 머니셈은 예치금을 구간별로 쪼개
+        <strong>각 구간에 해당 금리만</strong> 적용하고, 합산한 이자를 원금으로 나눠 실제 실효 연이율을 보여 줍니다.
+      </p>
+      <span class="formula">구간 1 이자 = min(예치금, 1구간 상한) × 1구간 금리 × 일수 ÷ 365
+구간 2 이자 = min(max(예치금 − 1구간 상한, 0), 2구간 상한 − 1구간 상한) × 2구간 금리 × 일수 ÷ 365
+구간 3 이자 = max(예치금 − 2구간 상한, 0) × 3구간 금리 × 일수 ÷ 365
+세전 이자 = 세 구간 이자의 합
+실효 연이율 = 세전 이자 ÷ 예치금 × 365 ÷ 일수</span>
+
+      <h3>예시로 확인하기</h3>
+      <p>
+        1,000만 원을 12개월 두고, 50만 원까지 7% · 500만 원까지 2.8% · 초과분 0.1%인 상품이라면
+        50만 원에서 35,000원, 450만 원에서 126,000원, 나머지 500만 원에서 5,000원으로 세전 이자는 166,000원입니다.
+        표면 최고금리 7%와 달리 실효 연이율은 <strong>1.66%</strong>입니다. 여기서 15.4%를 떼면 세후 이자는 140,440원, 만기 수령액은 10,140,440원입니다.
+      </p>
+
+      <h3>이자에 붙는 세금</h3>
+      <p>
+        이자소득에는 소득세 14%와 그 10%인 지방소득세 1.4%를 합쳐 <strong>15.4%</strong>가 원천징수됩니다.
+        조합원 예탁금 등 세금우대 상품은 9.5%(소득세 9% + 농특세 0.5%), 비과세종합저축은 0%입니다.
+        이자와 배당을 합한 금융소득이 연 2,000만 원을 넘으면 다른 소득과 합산해 종합과세되므로, 목돈은 계좌를 나눠 두는 편이 유리할 수 있습니다.
+      </p>
+
+      <h3>파킹통장과 정기예금, 무엇이 유리할까</h3>
+      <p>
+        파킹통장은 수시 입출금이 가능하고 하루 단위로 이자가 쌓이지만, 우대금리에 한도와 조건(급여 이체·카드 실적·자동이체)이 붙는 경우가 많습니다.
+        정기예금은 만기를 채워야 약정금리를 받고 중도 해지하면 낮은 중도해지 이율이 적용됩니다.
+        단기 자금은 파킹통장, 6개월 이상 묶어 둘 자금은 정기예금이 일반적이며, 두 상품의 세후 이자를 같은 금액·기간으로 비교해 보는 것이 가장 정확합니다.
+        예금자보호는 금융회사별 1인당 원금과 소정의 이자를 합쳐 1억 원까지 적용됩니다.
+      </p>
+
+      <h3>적용 기준과 출처</h3>
+      <ul>
+        <li>이자소득 원천징수: 소득세법 제129조(14%), 지방세법 제103조의13(소득세의 10%)</li>
+        <li>세금우대: 조세특례제한법 제89조 (소득세 9% + 농특세 0.5%)</li>
+        <li>비과세종합저축: 조세특례제한법 제88조의2 (1인당 5,000만 원 한도)</li>
+        <li>예금자보호: 예금자보호법 (금융회사별 1인당 1억 원)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="faq-card">
+      <h2>자주 묻는 질문</h2>
+      <details class="qa" open>
+        <summary>최고금리를 전액에 곱하면 왜 안 되나요?</summary>
+        <div class="a">
+          <p>우대금리는 보통 일정 금액까지에만 적용됩니다. 500만 원까지 연 3%, 초과분 연 1%인 상품에 2,000만 원을 넣으면 첫 500만 원만 3%가 붙고 나머지 1,500만 원은 1%가 붙어 실효 연이율은 1.5%로 떨어집니다. 전액에 최고금리를 곱하면 이자를 실제보다 크게 보게 됩니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>세후 이자는 어떻게 계산하나요?</summary>
+        <div class="a">
+          <p>세전 이자에서 일반과세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺍니다. 세금우대 상품은 9.5%, 비과세 상품은 0%입니다. 이자와 배당을 합쳐 연 2,000만 원이 넘으면 종합과세 대상이 될 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>파킹통장 이자는 어떻게 지급되나요?</summary>
+        <div class="a">
+          <p>대부분 매일의 최종잔액에 약정금리를 일할 계산해 모아 두었다가 월 1회 지급합니다. 지급받은 이자가 통장에 남아 있으면 다음 달부터 그 이자에도 이자가 붙는 작은 복리 효과가 생깁니다. 이 계산기에서 ‘월복리’를 고르면 이 효과를 반영합니다.</p>
+        </div>
+      </details>
+      <details class="qa">
+        <summary>예금자보호는 얼마까지 되나요?</summary>
+        <div class="a">
+          <p>은행과 저축은행 모두 금융회사별로 원금과 소정의 이자를 합쳐 1인당 1억 원까지 보호됩니다. 1억 원을 넘는 금액은 금융회사를 나눠 예치하면 보호 한도를 채울 수 있습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="rel-card" href="salary.html">연봉 실수령액<span>2026년 간이세액표로 계산</span></a>
+      <a class="rel-card" href="loan.html">대출 이자 계산기<span>상환방식별 총 이자 비교</span></a>
+      <a class="rel-card" href="severance.html">퇴직금 계산기<span>평균임금과 퇴직소득세</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark">₩</span><span>머니셈<small>2026 금융 계산기</small></span></a>
+      <p>연봉 실수령액, 파킹통장·예적금 이자, 대출 이자, 퇴직금을 2026년 기준 요율과 세법으로 계산하는 무료 도구입니다. 모든 계산은 사용자의 브라우저 안에서만 이루어지며 입력값을 저장하거나 전송하지 않습니다.</p>
+    </div>
+    <div class="foot-col">
+      <h3>계산기</h3>
+      <a href="parking.html">파킹통장·예적금 이자</a>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="severance.html">퇴직금</a>
+    </div>
+    <div class="foot-col">
+      <h3>사이트</h3>
+      <a href="rates.html">2026 요율·세율표</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="thisYear">2026</span> 머니셈. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+    <span>기준: 2026년 12월 · 최근 업데이트 2026-12-14</span>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/calc-parking.js" defer></script>
+</body>
+</html>
