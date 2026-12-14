@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moneysem.github.io/sitemap.xml
+Sitemap: https://moneysem.net/sitemap.xml
