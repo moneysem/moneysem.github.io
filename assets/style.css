@@ -329,6 +329,9 @@ table.tbl tbody th { font-weight: 700; color: var(--ink-2); font-size: 0.86rem; 
 table.tbl td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.tbl tbody tr:last-child td, table.tbl tbody tr:last-child th { border-bottom: 0; }
 table.tbl tbody tr:hover td, table.tbl tbody tr:hover th { background: #fbfcff; }
+table.tbl.wrapcells td, table.tbl.wrapcells th { white-space: normal; text-align: left; }
+table.tbl.wrapcells td { vertical-align: top; }
+table.tbl.wrapcells thead th { text-align: left; }
 .tbl-scroll { max-height: 340px; overflow-y: auto; }
 
 /* ---------- 본문 콘텐츠 ---------- */
@@ -427,6 +430,8 @@ details.qa .a p:last-child { margin-bottom: 0; }
   .head-in { height: 60px; gap: 10px; }
   .brand small { display: none; }
   .nav { order: 3; width: 100%; margin: 0; padding-bottom: 8px; }
+  .nav-long { display: none; }
+  .nav a { padding-left: 10px; padding-right: 10px; }
   .head-in { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 0; }
   .head-cta { margin-left: auto; padding: 7px 12px; font-size: 0.8rem; }
   .hero { padding-top: 34px; padding-bottom: 22px; }
@@ -452,6 +457,11 @@ details.qa .a p:last-child { margin-bottom: 0; }
   .only-mobile { display: block; }
   .result-value { font-size: 2rem; }
   .page { padding-bottom: 44px; }
+}
+
+/* 가이드 허브: 데스크톱에서 3열 카드 */
+@media (min-width: 981px) {
+  .calc-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* 비교표: 모바일에서는 카드형으로 펼침 */
