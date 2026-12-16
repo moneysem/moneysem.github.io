@@ -412,16 +412,16 @@
     if (live && live.length) {
       var dn = (qEl.value || "").trim();
       live.forEach(function (it) {
-        var key = core(it.n);
-        if (seen[key]) return;
         var seedHit = null;
         for (var i = 0; i < SEED.length; i++) { if (match(it.n, SEED[i].n) >= 3) { seedHit = SEED[i]; break; } }
         var merged = seedHit
           ? { n: seedHit.n, r: it.r || seedHit.r, h: it.h || seedHit.h, y: it.y || seedHit.y,
               hn: it.hn, na: seedHit.na, as: seedHit.as }
           : it;
+        var key = core(merged.n);
+        if (seen[key]) return;
         if (match(dn, merged.n) < 2 && core(dn) !== core(merged.n)) return; // 검색어와 동떨어진 결과 제외
-        seen[core(merged.n)] = 1;
+        seen[key] = 1;
         out.push(merged);
       });
     }
