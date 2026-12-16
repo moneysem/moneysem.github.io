@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="단지 이름 하나로 네이버 부동산·호갱노노·아실 세 곳의 같은 단지를 한 번에 여는 바로가기.">
+<meta name="theme-color" content="#0f4c3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="3사 바로가기">
+<title>부동산 3사 바로가기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{
+    --bg:#f3eee2; --bg2:#faf6ee; --surface:#fffdf8; --surface2:#f8f3e8;
+    --ink:#1b2a23; --ink2:#5f6e65; --ink3:#8d988f;
+    --line:#e3d9c6; --line2:#d2c5ab; --chip:#ece4d2; --chipink:#3f4f46;
+    --accent:#0f5a43; --accent2:#17745a; --accentink:#f7fffb;
+    --plaque1:#0f4c3a; --plaque2:#0a3a2c;
+    --naver:#03c75a; --naverink:#04270f;
+    --hg:#4d55b2; --hgink:#ffffff;
+    --asil:#1c32f7; --asilink:#ffffff;
+    --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 16px 34px -24px rgba(60,45,20,.45);
+    --shadow-sm:0 1px 0 rgba(255,255,255,.6) inset, 0 8px 20px -16px rgba(60,45,20,.4);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101512; --bg2:#141a16; --surface:#1a211c; --surface2:#202822;
+      --ink:#eef3ec; --ink2:#a7b3aa; --ink3:#748279;
+      --line:#2a352e; --line2:#3a473f; --chip:#232d26; --chipink:#c9d6cd;
+      --accent:#63c9a3; --accent2:#82d9b8; --accentink:#06150f;
+      --plaque1:#0f4636; --plaque2:#082c22;
+      --naver:#22c465; --hg:#636bd0; --asil:#4f63ff;
+      --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 36px -24px rgba(0,0,0,.9);
+      --shadow-sm:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 20px -14px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px; line-height:1.45; -webkit-text-size-adjust:100%;
+    -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  input{font:inherit}
+  .wrap{max-width:860px; margin:0 auto; padding:14px 14px calc(28px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:14px}
+
+  /* 명패 */
+  .plaque{
+    position:relative; overflow:hidden; border-radius:22px; padding:16px 18px 18px; color:#f2fbf5;
+    background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.10), transparent 55%),
+               linear-gradient(135deg,var(--plaque1),var(--plaque2));
+    box-shadow:0 18px 40px -28px rgba(4,40,30,.9), 0 1px 0 rgba(255,255,255,.12) inset;
+  }
+  .plaque::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 100%);
+            mask-image:linear-gradient(120deg,transparent 30%,#000 100%);
+  }
+  .plaque>*{position:relative; z-index:1}
+  .plaque-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .kicker{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.7)}
+  .dots{display:flex; gap:5px}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .dots .dn{background:var(--naver)} .dots .dh{background:var(--hg)} .dots .da{background:var(--asil)}
+  .plaque h1{margin:8px 0 4px; font-weight:800; font-size:clamp(26px,6.6vw,34px); line-height:1.14; letter-spacing:-.02em; color:#fff}
+  .plaque p{margin:0; font-size:13px; color:rgba(240,255,248,.84); max-width:34em}
+
+  /* 검색 */
+  .searchbox{
+    display:flex; align-items:center; gap:8px; background:var(--surface);
+    border:1.5px solid var(--line2); border-radius:16px; padding:0 8px 0 12px;
+    box-shadow:var(--shadow-sm); transition:border-color .15s, box-shadow .15s;
+  }
+  .searchbox:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px rgba(15,90,67,.18), var(--shadow-sm)}
+  .searchbox svg{flex:none; width:19px; height:19px; color:var(--ink3)}
+  .searchbox input{flex:1 1 auto; min-width:0; border:0; outline:none; background:transparent; color:var(--ink); font-size:16px; padding:13px 0; appearance:none}
+  .searchbox input::placeholder{color:var(--ink3)}
+  .searchbox input::-webkit-search-cancel-button{display:none}
+  .clear{flex:none; width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .quick{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .quick .lbl{font-size:12px; color:var(--ink3)}
+  .chip{border:1px solid var(--line); background:var(--surface2); color:var(--chipink); border-radius:999px; padding:6px 11px; font-size:12.5px; line-height:1.2}
+  .chip:active{background:var(--chip)}
+
+  /* 섹션 */
+  .sec{display:flex; flex-direction:column; gap:9px; min-width:0}
+  .sec-head{display:flex; align-items:baseline; gap:8px; padding:0 2px; flex-wrap:wrap}
+  .sec-head h2{margin:0; font-size:13.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  .sec-head .count{font-size:11px; color:var(--ink2); background:var(--chip); border-radius:999px; padding:1px 7px}
+  .sec-head .note{font-size:11.5px; color:var(--ink3); margin-left:auto}
+  @media (max-width:560px){ .sec-head .note{flex-basis:100%; margin-left:0} }
+
+  .cards{display:grid; grid-template-columns:1fr; gap:10px; align-items:start}
+  @media (min-width:660px){ .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))} }
+
+  /* 카드 */
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 12px 11px; display:flex; flex-direction:column; gap:10px; min-width:0}
+  .card-top{display:flex; align-items:flex-start; gap:8px}
+  .card-t{min-width:0; flex:1 1 auto}
+  .card-t h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.01em; word-break:keep-all}
+  .card-t .meta{margin-top:2px; font-size:12px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:4px 8px}
+  .card-t .meta em{font-style:normal; color:var(--ink3)}
+  .star{flex:none; width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3); border:1px solid transparent}
+  .star[aria-pressed="true"]{color:#c8892b; background:rgba(200,137,43,.12); border-color:rgba(200,137,43,.3)}
+  .star svg{width:19px;height:19px}
+  .links{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+  .go{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:46px; border-radius:12px; font-weight:800; font-size:12.5px; letter-spacing:-.01em;
+    text-decoration:none; text-align:center; line-height:1.15; padding:6px 4px;
+  }
+  .go small{font-weight:600; font-size:10px; opacity:.75; letter-spacing:0}
+  .go.nv{background:var(--naver); color:var(--naverink)}
+  .go.hg{background:var(--hg); color:var(--hgink)}
+  .go.as{background:var(--asil); color:var(--asilink)}
+  .go.alt{background:var(--surface2); color:var(--ink2); border:1px dashed var(--line2)}
+  .go:active{transform:translateY(1px)}
+  .register{align-self:flex-start; font-size:11.5px; color:var(--ink3); text-decoration:underline; text-underline-offset:2px}
+
+  .empty{font-size:13px; color:var(--ink3); padding:10px 2px}
+  .skeleton{height:86px; border-radius:var(--radius); background:var(--surface2); border:1px solid var(--line); animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+  footer{margin-top:6px; display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--ink3); line-height:1.5}
+  footer b{color:var(--ink2); font-weight:700}
+
+  /* 등록 시트 */
+  .sheet{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(10,20,15,.45); padding:0}
+  @media (min-width:600px){ .sheet{align-items:center; padding:20px} }
+  .sheet-in{width:100%; max-width:460px; background:var(--bg2); border-radius:20px 20px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:11px; box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+  @media (min-width:600px){ .sheet-in{border-radius:20px} }
+  .sheet-in h2{margin:0; font-size:15px}
+  .sheet-in p{margin:0; font-size:12px; color:var(--ink2)}
+  .field{display:flex; flex-direction:column; gap:4px}
+  .field label{font-size:11.5px; font-weight:700; color:var(--ink2)}
+  .field input{border:1px solid var(--line2); background:var(--surface); border-radius:10px; padding:10px 11px; font-size:14px; color:var(--ink); outline:none}
+  .field input:focus{border-color:var(--accent)}
+  .sheet-actions{display:flex; gap:8px; margin-top:2px}
+  .btn{flex:1 1 0; min-height:44px; border-radius:12px; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
+  .btn.primary{background:var(--accent); color:var(--accentink)}
+  .btn.ghost{background:var(--surface2); color:var(--ink2); border:1px solid var(--line)}
+  .toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#132a20; color:#eafff6; font-size:13px; padding:10px 16px; border-radius:999px; z-index:60; box-shadow:0 10px 30px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="plaque">
+    <div class="plaque-top">
+      <span class="kicker">APT · 3-WAY SHORTCUT</span>
+      <span class="dots" aria-hidden="true"><i class="dn"></i><i class="dh"></i><i class="da"></i></span>
+    </div>
+    <h1>부동산 3사 바로가기</h1>
+    <p>단지 이름을 한 번만 넣으면 <b>네이버 부동산 · 호갱노노 · 아실</b>의 같은 단지 페이지를 한 번에 엽니다.</p>
+  </header>
+
+  <div>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false"
+             placeholder="단지 이름 (예: 도램마을13단지, 반포자이)" aria-label="단지 이름 검색">
+      <button class="clear" id="clear" hidden aria-label="지우기">✕</button>
+    </div>
+    <div class="quick" id="quick" style="margin-top:8px">
+      <span class="lbl">바로가기</span>
+      <button class="chip" data-q="도램마을13단지">도램13단지</button>
+      <button class="chip" data-q="반포자이">반포자이</button>
+      <button class="chip" data-q="헬리오시티">헬리오시티</button>
+      <button class="chip" data-q="해밀마을1단지">해밀1단지</button>
+    </div>
+  </div>
+
+  <section class="sec" id="saved-sec">
+    <div class="sec-head">
+      <h2>관심 단지</h2>
+      <span class="count" id="saved-count">0</span>
+      <span class="note">별을 누르면 여기에 담깁니다 · 이 브라우저에만 저장</span>
+    </div>
+    <div class="cards" id="saved-cards"></div>
+  </section>
+
+  <section class="sec" id="result-sec">
+    <div class="sec-head">
+      <h2>검색 결과</h2>
+      <span class="count" id="result-count">0</span>
+      <span class="note" id="result-note"></span>
+    </div>
+    <div class="cards" id="result-cards"></div>
+    <div class="empty" id="result-empty">단지 이름을 넣어 보세요. 호갱노노에서 실시간으로 찾아 3사 링크를 만듭니다.</div>
+  </section>
+
+  <footer>
+    <div><b>링크 안내</b> · 호갱노노는 이름으로 바로 찾아 주고, 네이버 부동산과 아실은 단지 고유번호가 있어야 정확한 페이지로 갑니다. 번호를 모르는 단지는 그 사이트의 검색 결과로 연결됩니다. 카드 아래 <b>번호 등록</b>을 눌러 한 번만 넣어 두면 다음부터 바로 열립니다.</div>
+    <div>이 페이지는 개인용 바로가기 도구이며, 단지 정보는 각 사이트의 공개 검색 결과에서 가져옵니다. 가격·시세는 각 사이트에서 확인하세요.</div>
+    <div id="build"></div>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">단지 번호 등록</h2>
+    <p id="sheet-desc">각 사이트에서 이 단지를 연 뒤 주소에 있는 번호를 붙여넣으세요. 비워 두면 검색 링크로 열립니다.</p>
+    <div class="field"><label for="f-naver">네이버 부동산</label><input id="f-naver" placeholder="주소 또는 번호 (예: 133150)" autocomplete="off"></div>
+    <div class="field"><label for="f-hogang">호갱노노</label><input id="f-hogang" placeholder="주소 또는 코드 (예: 4ZWa3)" autocomplete="off"></div>
+    <div class="field"><label for="f-asil">아실</label><input id="f-asil" placeholder="주소 또는 번호 (예: 20301629)" autocomplete="off"></div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="sheet-cancel">취소</button>
+      <button class="btn primary" id="sheet-save">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NA = function (id) { var m = String(id).match(/complexes\/(\d+)/) || String(id).match(/^(\d+)$/); return m ? m[1] : ""; };
+  var HNG = function (v) {
+    v = String(v || "").trim();
+    var m = v.match(/\/apt\/([A-Za-z0-9]+)/) || v.match(/^([A-Za-z0-9]{3,10})$/);
+    return m ? m[1] : "";
+  };
+  var AS = function (v) {
+    v = String(v || "").trim();
+    var m = v.match(/[?&]apt=(\d+)/) || v.match(/^(\d{3,12})$/);
+    return m ? m[1] : "";
+  };
+
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/\([^)]*\)/g, "")
+      .replace(/[\s·.\-_~,·]/g, "").replace(/아파트$/, "");
+  }
+  function core(s) { return norm(s).replace(/마을/g, ""); }
+  function tokens(s) {
+    var c = core(s), m = c.match(/([가-힣a-z]+?)(\d+)단지/);
+    return m ? [m[1], m[2]] : null;
+  }
+  function match(q, name) {
+    var nq = core(q), nn = core(name);
+    if (!nq || !nn) return 0;
+    if (nq === nn) return 4;
+    var tq = tokens(q), tn = tokens(name);
+    if (tq && tn && tq[0] === tn[0] && tq[1] === tn[1]) return 3;
+    if (nq.length >= 3 && (nn.indexOf(nq) === 0 || nq.indexOf(nn) === 0)) return 3;
+    if (tq && tn && tq[1] === tn[1] && tq[0].slice(0, 2) === tn[0].slice(0, 2)) return 2;
+    if (nq.length >= 2 && nn.length >= 2 && (nn.indexOf(nq) > -1 || nq.indexOf(nn) > -1)) return 2;
+    return 0;
+  }
+
+  var LSK = "apthub.saved.v1", LOK = "apthub.ids.v1";
+  function load(key, dflt) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? dflt : v; } catch (e) { return dflt; }
+  }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+
+  var saved = load(LSK, null);
+  var overrides = load(LOK, {});
+  var SEED = [];
+  var seedReady = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qEl = $("q"), resultCards = $("result-cards"), savedCards = $("saved-cards");
+  var resultEmpty = $("result-empty"), resultCount = $("result-count"), savedCount = $("saved-count");
+  var resultNote = $("result-note");
+
+  function linkFor(item, kind) {
+    var ov = overrides[norm(item.n)] || {};
+    var id = ov[kind] || (kind === "na" ? item.na : kind === "hn" ? item.hn : item.as);
+    return id || "";
+  }
+  function urls(item) {
+    var na = linkFor(item, "na"), hn = linkFor(item, "hn"), as = linkFor(item, "as");
+    var q = encodeURIComponent(item.n);
+    return {
+      na: na ? "https://fin.land.naver.com/complexes/" + na : "https://search.naver.com/search.naver?query=" + q + "%20%EB%B6%80%EB%8F%99%EC%82%B0",
+      hn: hn ? "https://hogangnono.com/apt/" + hn : "https://hogangnono.com/search?q=" + q,
+      as: as ? "https://asil.kr/app/apt_info.jsp?apt=" + as : "https://asil.kr/app/area_list.jsp?os=pc",
+      direct: { na: !!na, hn: !!hn, as: !!as }
+    };
+  }
+
+  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6z" stroke-linejoin="round"></path></svg>';
+  var STAR_ON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6z"></path></svg>';
+
+  function card(item) {
+    var u = urls(item);
+    var el = document.createElement("article");
+    el.className = "card";
+
+    var meta = [];
+    if (item.r) meta.push('<span>' + esc(item.r) + "</span>");
+    if (item.h) meta.push("<span><em>세대</em> " + item.h.toLocaleString("ko-KR") + "</span>");
+    if (item.y) meta.push("<span><em>준공</em> " + item.y + "</span>");
+
+    var key = norm(item.n);
+    var isSaved = (saved || []).some(function (s) { return norm(s.n) === key; });
+
+    el.innerHTML =
+      '<div class="card-top">' +
+        '<div class="card-t"><h3>' + esc(item.n) + '</h3><div class="meta">' + meta.join("") + "</div></div>" +
+        '<button class="star" aria-pressed="' + (isSaved ? "true" : "false") + '" aria-label="관심 단지 담기">' +
+          (isSaved ? STAR_ON : STAR) + "</button>" +
+      "</div>" +
+      '<div class="links">' +
+        go("na", "네이버", u.na, u.direct.na) +
+        go("hn", "호갱노노", u.hn, u.direct.hn) +
+        go("as", "아실", u.as, u.direct.as) +
+      "</div>" +
+      (u.direct.na && u.direct.hn && u.direct.as ? "" :
+        '<button class="register" data-reg="' + esc(item.n) + '">번호 등록 · 정확한 페이지로 열기</button>');
+
+    el.querySelector(".star").addEventListener("click", function () { toggleSave(item, this); });
+    var reg = el.querySelector(".register");
+    if (reg) reg.addEventListener("click", function () { openSheet(item); });
+    return el;
+  }
+
+  function go(kind, label, href, direct) {
+    var cls = kind === "na" ? "nv" : kind === "hn" ? "hg" : "as";
+    if (!direct) cls = "alt";
+    return '<a class="go ' + cls + '" href="' + href + '" target="_blank" rel="noopener noreferrer" data-site="' + kind + '">' +
+      esc(label) + (direct ? "" : "<small>검색으로 열기</small>") + "</a>";
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function toggleSave(item, btn) {
+    saved = saved || [];
+    var key = norm(item.n);
+    var i = saved.findIndex(function (s) { return norm(s.n) === key; });
+    if (i >= 0) { saved.splice(i, 1); } else { saved.unshift({ n: item.n, r: item.r, h: item.h, y: item.y, hn: item.hn, na: item.na, as: item.as }); }
+    save(LSK, saved);
+    renderSaved();
+    btn.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+    btn.innerHTML = i >= 0 ? STAR : STAR_ON;
+    toast(i >= 0 ? "관심 단지에서 뺐습니다" : "관심 단지에 담았습니다");
+  }
+
+  function renderSaved() {
+    savedCards.innerHTML = "";
+    saved = saved || [];
+    saved.forEach(function (s) { savedCards.appendChild(card(s)); });
+    savedCount.textContent = saved.length;
+    $("saved-sec").hidden = saved.length === 0;
+  }
+
+  // ---- 검색 ----
+  var timer = null, seq = 0, lastLive = [];
+  function search(q) {
+    q = (q || "").trim();
+    $("clear").hidden = !q;
+    if (q.length < 2) {
+      resultCards.innerHTML = ""; resultCount.textContent = "0"; resultEmpty.hidden = false;
+      resultNote.textContent = ""; return;
+    }
+    resultEmpty.hidden = true;
+
+    var mine = SEED.map(function (it) { return { it: it, s: match(q, it.n) }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .slice(0, 8)
+      .map(function (x) { return x.it; });
+
+    renderResults(mine, []);
+    resultNote.textContent = "호갱노노에서 찾는 중…";
+
+    var my = ++seq;
+    clearTimeout(timer);
+    timer = setTimeout(function () { liveSearch(q, my, mine); }, 220);
+  }
+
+  function liveSearch(q, my, mine) {
+    var url = "https://hogangnono.com/api/v2/searches/suggestions/new?query=" + encodeURIComponent(q);
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (my !== seq) return;
+      var list = (((d || {}).data || {}).matched || {}).apt || {};
+      list = list.list || [];
+      lastLive = list.map(function (x) {
+        return { n: (x.name || "").trim(), r: shortRegion(x.address || ""), a: x.address || "", h: x.household || null,
+                 y: x.start_date ? Number(String(x.start_date).slice(0, 4)) : null, hn: x.id || null, na: null, as: null };
+      }).filter(function (x) { return x.n && x.hn; });
+      renderResults(mine, lastLive);
+      resultNote.textContent = lastLive.length ? "호갱노노 실시간 검색" : "호갱노노 결과 없음";
+    }).catch(function () {
+      if (my !== seq) return;
+      resultNote.textContent = "호갱노노 검색 실패 · 사이트에서 직접 열기";
+      renderResults(mine, []);
+    });
+  }
+
+  function renderResults(mine, live) {
+    var seen = {};
+    var out = [];
+    mine.forEach(function (it) { var k = core(it.n); if (!seen[k]) { seen[k] = 1; out.push(it); } });
+    if (live && live.length) {
+      var dn = (qEl.value || "").trim();
+      live.forEach(function (it) {
+        var key = core(it.n);
+        if (seen[key]) return;
+        var seedHit = null;
+        for (var i = 0; i < SEED.length; i++) { if (match(it.n, SEED[i].n) >= 3) { seedHit = SEED[i]; break; } }
+        var merged = seedHit
+          ? { n: seedHit.n, r: it.r || seedHit.r, h: it.h || seedHit.h, y: it.y || seedHit.y,
+              hn: it.hn, na: seedHit.na, as: seedHit.as }
+          : it;
+        if (match(dn, merged.n) < 2 && core(dn) !== core(merged.n)) return; // 검색어와 동떨어진 결과 제외
+        seen[core(merged.n)] = 1;
+        out.push(merged);
+      });
+    }
+    resultCards.innerHTML = "";
+    out.slice(0, 14).forEach(function (it) { resultCards.appendChild(card(it)); });
+    resultCount.textContent = out.length;
+    resultEmpty.hidden = out.length > 0;
+    if (!out.length) resultEmpty.textContent = "찾지 못했습니다. 단지 이름을 조금 더 넣어 보세요.";
+  }
+
+  function shortRegion(addr) {
+    var t = String(addr || "").split(/\s+/).filter(Boolean);
+    while (t.length && /^[\d\-]+$/.test(t[t.length - 1])) t.pop();
+    return t.join(" ").replace("특별자치시", "").replace("특별시", "").replace("광역시", "").replace(/\s+/g, " ").trim();
+  }
+
+  // ---- 번호 등록 시트 ----
+  var sheetItem = null;
+  function openSheet(item) {
+    sheetItem = item;
+    var ov = overrides[norm(item.n)] || {};
+    $("sheet-desc").textContent = item.n + " · 각 사이트 주소에 있는 번호를 넣어 주세요.";
+    $("f-naver").value = ov.na || item.na || "";
+    $("f-hogang").value = ov.hn || item.hn || "";
+    $("f-asil").value = ov.as || item.as || "";
+    $("sheet").hidden = false;
+    setTimeout(function () { $("f-naver").focus(); }, 50);
+  }
+  function closeSheet() { $("sheet").hidden = true; sheetItem = null; }
+
+  $("sheet-cancel").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", function (e) { if (e.target === this) closeSheet(); });
+  $("sheet-save").addEventListener("click", function () {
+    if (!sheetItem) return;
+    var k = norm(sheetItem.n);
+    var ov = overrides[k] || {};
+    var na = NA($("f-naver").value), hn = HNG($("f-hogang").value), as = AS($("f-asil").value);
+    if (na) ov.na = na; else delete ov.na;
+    if (hn) ov.hn = hn; else delete ov.hn;
+    if (as) ov.as = as; else delete ov.as;
+    overrides[k] = ov;
+    save(LOK, overrides);
+    closeSheet();
+    toast("저장했습니다");
+    renderSaved();
+    search(qEl.value);
+  });
+
+  function toast(msg) {
+    var t = document.createElement("div");
+    t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1800);
+  }
+
+  // ---- 이벤트 ----
+  qEl.addEventListener("input", function () { search(qEl.value); });
+  $("clear").addEventListener("click", function () { qEl.value = ""; search(""); qEl.focus(); });
+  document.querySelectorAll(".quick .chip").forEach(function (b) {
+    b.addEventListener("click", function () { qEl.value = b.dataset.q; search(qEl.value); window.scrollTo({ top: $("result-sec").offsetTop - 12, behavior: "smooth" }); });
+  });
+
+  // ---- 초기 데이터 ----
+  fetch("data/complexes.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    SEED = (d.items || []).map(function (x) {
+      return { n: x.n, r: x.r || "", a: x.a || "", h: x.h || null, y: x.y || null, hn: x.hn || null, na: x.na || null, as: x.as || null };
+    });
+    seedReady = true;
+    $("build").textContent = "3사 번호 데이터 " + (d.updated || "") + " 기준 · 단지 " + SEED.length + "곳";
+    if (!saved) {
+      var pick = ["도램13단지중흥S-클래스그린카운티", "반포자이", "헬리오시티"];
+      saved = SEED.filter(function (x) { return pick.indexOf(x.n) > -1; }).map(function (x) {
+        return { n: x.n, r: x.r, h: x.h, y: x.y, hn: x.hn, na: x.na, as: x.as };
+      });
+      save(LSK, saved);
+    }
+    renderSaved();
+    search(qEl.value);
+  }).catch(function () {
+    renderSaved();
+    $("build").textContent = "번호 데이터를 읽지 못했습니다.";
+  });
+})();
+</script>
+</body>
+</html>
