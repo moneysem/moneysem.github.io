@@ -1,10 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f4c3a"/>
-  <path d="M32 64L64 32v18a14 14 0 0 1-14 14z" fill="#0a3a2c" opacity=".85"/>
-  <rect x="12" y="26" width="10" height="18" rx="2" fill="#f5fffa"/>
-  <rect x="27" y="16" width="12" height="28" rx="2" fill="#f5fffa"/>
-  <rect x="44" y="22" width="9" height="22" rx="2" fill="#f5fffa"/>
-  <circle cx="22" cy="51" r="2.6" fill="#03c75a"/>
-  <circle cx="32" cy="51" r="2.6" fill="#4d55b2"/>
-  <circle cx="42" cy="51" r="2.6" fill="#1c32f7"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f74ff"/>
+      <stop offset="0.55" stop-color="#1b5cff"/>
+      <stop offset="1" stop-color="#0b3fd0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect x="12" y="34" width="9.4" height="14" rx="1.6" fill="#f7fbff"/>
+  <rect x="26.6" y="24" width="13.2" height="24" rx="1.6" fill="#f7fbff"/>
+  <rect x="44.4" y="31" width="9.4" height="17" rx="1.6" fill="#f7fbff"/>
+  <rect x="29.4" y="28" width="2.2" height="2.2" fill="#1b5cff"/>
+  <rect x="33.2" y="28" width="2.2" height="2.2" fill="#1b5cff"/>
+  <rect x="37" y="28" width="2.2" height="2.2" fill="#1b5cff"/>
+  <circle cx="23" cy="53" r="2.4" fill="#03c75a"/>
+  <circle cx="32" cy="53" r="2.4" fill="#4d55b2"/>
+  <circle cx="41" cy="53" r="2.4" fill="#1c32f7"/>
 </svg>

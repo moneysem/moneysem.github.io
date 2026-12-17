@@ -3,224 +3,431 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="단지 이름 하나로 네이버 부동산·호갱노노·아실 세 곳의 같은 단지를 한 번에 여는 바로가기.">
-<meta name="theme-color" content="#0f4c3a">
+<meta name="description" content="단지 이름 하나로 네이버 부동산·호갱노노·아실의 같은 단지를 한 번에 여는 바로가기. Android는 앱으로 바로 열립니다.">
+<meta name="theme-color" content="#1b5cff">
+<meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="3사 바로가기">
-<title>부동산 3사 바로가기</title>
+<title>부동산 3사 바로가기 · 머니셈</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-  :root{
-    --bg:#f3eee2; --bg2:#faf6ee; --surface:#fffdf8; --surface2:#f8f3e8;
-    --ink:#1b2a23; --ink2:#5f6e65; --ink3:#8d988f;
-    --line:#e3d9c6; --line2:#d2c5ab; --chip:#ece4d2; --chipink:#3f4f46;
-    --accent:#0f5a43; --accent2:#17745a; --accentink:#f7fffb;
-    --plaque1:#0f4c3a; --plaque2:#0a3a2c;
-    --naver:#03c75a; --naverink:#04270f;
-    --hg:#4d55b2; --hgink:#ffffff;
-    --asil:#1c32f7; --asilink:#ffffff;
-    --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 16px 34px -24px rgba(60,45,20,.45);
-    --shadow-sm:0 1px 0 rgba(255,255,255,.6) inset, 0 8px 20px -16px rgba(60,45,20,.4);
-    --radius:18px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#101512; --bg2:#141a16; --surface:#1a211c; --surface2:#202822;
-      --ink:#eef3ec; --ink2:#a7b3aa; --ink3:#748279;
-      --line:#2a352e; --line2:#3a473f; --chip:#232d26; --chipink:#c9d6cd;
-      --accent:#63c9a3; --accent2:#82d9b8; --accentink:#06150f;
-      --plaque1:#0f4636; --plaque2:#082c22;
-      --naver:#22c465; --hg:#636bd0; --asil:#4f63ff;
-      --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 36px -24px rgba(0,0,0,.9);
-      --shadow-sm:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 20px -14px rgba(0,0,0,.8);
-    }
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none !important}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    font-size:15px; line-height:1.45; -webkit-text-size-adjust:100%;
-    -webkit-tap-highlight-color:transparent; overflow-x:hidden;
-  }
-  a{color:inherit}
-  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-  input{font:inherit}
-  .wrap{max-width:860px; margin:0 auto; padding:14px 14px calc(28px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:14px}
+/* ==========================================================================
+   부동산 3사 바로가기 — 머니셈(moneysem.net) 패밀리 스타일
+   모바일 우선(390) · 태블릿 2열 · 데스크톱 1280 비교 패널
+   ========================================================================== */
+:root{
+  --bg:#f5f7fb; --surface:#fff; --surface-2:#f8fafd;
+  --ink:#0c1526; --ink-2:#3f4d66; --ink-3:#75849c;
+  --line:#e6ecf5; --line-2:#d6e0ee;
+  --brand:#1b5cff; --brand-dark:#0e3fc4; --brand-soft:#eaf1ff;
+  --money:#07936a; --money-soft:#e6f7f1;
+  --warn:#b45309; --warn-soft:#fff6e6;
+  --naver:#03c75a; --naver-soft:#e8f9ef; --naver-ink:#04240f; --naver-soft-ink:#0a6b31;
+  --hg:#4d55b2; --hg-soft:#eef0fb; --hg-soft-ink:#3a419b;
+  --asil:#1c32f7; --asil-soft:#eceffe; --asil-soft-ink:#1a2ec9;
+  --radius:22px; --radius-sm:14px;
+  --shadow:0 22px 48px -34px rgba(12,21,38,.45);
+  --shadow-soft:0 10px 30px -22px rgba(12,21,38,.4);
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+body::before{
+  content:""; position:fixed; inset:0 0 auto 0; height:560px; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(720px 300px at 12% -10%, rgba(27,92,255,.12), transparent 70%),
+    radial-gradient(600px 260px at 88% -18%, rgba(7,147,106,.10), transparent 72%);
+  -webkit-mask-image:linear-gradient(#000 45%, transparent 100%);
+          mask-image:linear-gradient(#000 45%, transparent 100%);
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+img{max-width:100%;height:auto}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:var(--ink);padding:10px 14px;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid rgba(27,92,255,.35);outline-offset:2px;border-radius:10px}
 
-  /* 명패 */
-  .plaque{
-    position:relative; overflow:hidden; border-radius:22px; padding:16px 18px 18px; color:#f2fbf5;
-    background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.10), transparent 55%),
-               linear-gradient(135deg,var(--plaque1),var(--plaque2));
-    box-shadow:0 18px 40px -28px rgba(4,40,30,.9), 0 1px 0 rgba(255,255,255,.12) inset;
-  }
-  .plaque::after{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-    background-size:26px 26px;
-    -webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 100%);
-            mask-image:linear-gradient(120deg,transparent 30%,#000 100%);
-  }
-  .plaque>*{position:relative; z-index:1}
-  .plaque-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
-  .kicker{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.7)}
-  .dots{display:flex; gap:5px}
-  .dots i{width:9px;height:9px;border-radius:50%;display:block}
-  .dots .dn{background:var(--naver)} .dots .dh{background:var(--hg)} .dots .da{background:var(--asil)}
-  .plaque h1{margin:8px 0 4px; font-weight:800; font-size:clamp(26px,6.6vw,34px); line-height:1.14; letter-spacing:-.02em; color:#fff}
-  .plaque p{margin:0; font-size:13px; color:rgba(240,255,248,.84); max-width:34em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+@media (max-width:720px){ .wrap{padding:0 16px} }
 
-  /* 검색 */
-  .searchbox{
-    display:flex; align-items:center; gap:8px; background:var(--surface);
-    border:1.5px solid var(--line2); border-radius:16px; padding:0 8px 0 12px;
-    box-shadow:var(--shadow-sm); transition:border-color .15s, box-shadow .15s;
-  }
-  .searchbox:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px rgba(15,90,67,.18), var(--shadow-sm)}
-  .searchbox svg{flex:none; width:19px; height:19px; color:var(--ink3)}
-  .searchbox input{flex:1 1 auto; min-width:0; border:0; outline:none; background:transparent; color:var(--ink); font-size:16px; padding:13px 0; appearance:none}
-  .searchbox input::placeholder{color:var(--ink3)}
-  .searchbox input::-webkit-search-cancel-button{display:none}
-  .clear{flex:none; width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:15px}
-  .quick{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
-  .quick .lbl{font-size:12px; color:var(--ink3)}
-  .chip{border:1px solid var(--line); background:var(--surface2); color:var(--chipink); border-radius:999px; padding:6px 11px; font-size:12.5px; line-height:1.2}
-  .chip:active{background:var(--chip)}
+/* ---------- 헤더 ---------- */
+.site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:16px;height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);letter-spacing:-.03em;font-size:1.05rem}
+.brand-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;
+  background:linear-gradient(140deg,#2f74ff,#1b5cff 55%,#0b3fd0);box-shadow:0 8px 18px -10px rgba(27,92,255,.9)}
+.brand small{display:block;font-size:.66rem;font-weight:600;color:var(--ink-3);letter-spacing:0;line-height:1.25}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--ink-2);font-size:.86rem;font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--brand);background:var(--brand-soft)}
+.head-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:.82rem;font-weight:700;white-space:nowrap}
+.head-cta:hover{background:#17233a}
+.head-cta .n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.2);font-size:.7rem}
+@media (max-width:860px){ .nav{display:none} .head-cta{margin-left:auto} }
+@media (max-width:720px){ .head-in{height:58px;gap:10px} .brand small{display:none} .brand{font-size:.98rem} }
 
-  /* 섹션 */
-  .sec{display:flex; flex-direction:column; gap:9px; min-width:0}
-  .sec-head{display:flex; align-items:baseline; gap:8px; padding:0 2px; flex-wrap:wrap}
-  .sec-head h2{margin:0; font-size:13.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
-  .sec-head .count{font-size:11px; color:var(--ink2); background:var(--chip); border-radius:999px; padding:1px 7px}
-  .sec-head .note{font-size:11.5px; color:var(--ink3); margin-left:auto}
-  @media (max-width:560px){ .sec-head .note{flex-basis:100%; margin-left:0} }
+/* ---------- 히어로 ---------- */
+.hero{padding-top:34px;padding-bottom:10px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line-2);color:var(--ink-2);font-size:.79rem;font-weight:700;box-shadow:var(--shadow-soft);margin-bottom:16px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--money);box-shadow:0 0 0 4px rgba(7,147,106,.12);flex:none}
+.hero h1{font-size:clamp(1.6rem,4.6vw,2.6rem);line-height:1.22;letter-spacing:-.035em}
+.hero h1 .hl{color:var(--brand)}
+.hero .lede{margin:14px 0 0;max-width:620px;color:var(--ink-2);font-size:.98rem}
+@media (min-width:721px){ .hero{padding-top:52px;padding-bottom:16px} .hero .lede{font-size:1.04rem} }
 
-  .cards{display:grid; grid-template-columns:1fr; gap:10px; align-items:start}
-  @media (min-width:660px){ .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))} }
+/* 검색을 시작하면 모바일에서는 히어로를 접어 결과를 바로 보여 준다 */
+@media (max-width:880px){
+  body.is-searching .hero-badge,
+  body.is-searching .hero h1,
+  body.is-searching .hero .lede{display:none}
+  body.is-searching .hero{padding-top:14px;padding-bottom:4px}
+  body.is-searching .searchbar{margin-top:0}
+}
 
-  /* 카드 */
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 12px 11px; display:flex; flex-direction:column; gap:10px; min-width:0}
-  .card-top{display:flex; align-items:flex-start; gap:8px}
-  .card-t{min-width:0; flex:1 1 auto}
-  .card-t h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.01em; word-break:keep-all}
-  .card-t .meta{margin-top:2px; font-size:12px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:4px 8px}
-  .card-t .meta em{font-style:normal; color:var(--ink3)}
-  .star{flex:none; width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3); border:1px solid transparent}
-  .star[aria-pressed="true"]{color:#c8892b; background:rgba(200,137,43,.12); border-color:rgba(200,137,43,.3)}
-  .star svg{width:19px;height:19px}
-  .links{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
-  .go{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-    min-height:46px; border-radius:12px; font-weight:800; font-size:12.5px; letter-spacing:-.01em;
-    text-decoration:none; text-align:center; line-height:1.15; padding:6px 4px;
-  }
-  .go small{font-weight:600; font-size:10px; opacity:.75; letter-spacing:0}
-  .go.nv{background:var(--naver); color:var(--naverink)}
-  .go.hg{background:var(--hg); color:var(--hgink)}
-  .go.as{background:var(--asil); color:var(--asilink)}
-  .go.alt{background:var(--surface2); color:var(--ink2); border:1px dashed var(--line2)}
-  .go:active{transform:translateY(1px)}
-  .register{align-self:flex-start; font-size:11.5px; color:var(--ink3); text-decoration:underline; text-underline-offset:2px}
+/* ---------- 검색 ---------- */
+.searchbar{margin-top:24px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line-2);
+  border-radius:16px;padding:0 8px 0 14px;height:62px;box-shadow:var(--shadow-soft);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(27,92,255,.12)}
+.search .ico{flex:none;width:22px;height:22px;color:var(--ink-3)}
+.search input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;color:var(--ink);font-size:1.06rem;font-weight:600;padding:0}
+.search input::placeholder{color:#a9b6c9;font-weight:500}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear{flex:none;width:38px;height:38px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);
+  color:var(--ink-2);display:grid;place-items:center;font-size:.95rem}
+.search .clear:hover{background:var(--line)}
+.quick{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}
+.quick .lbl{font-size:.78rem;font-weight:700;color:var(--ink-3)}
+.chip{font-size:.82rem;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);
+  border-radius:999px;padding:7px 12px;min-height:36px;transition:all .12s}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 
-  .empty{font-size:13px; color:var(--ink3); padding:10px 2px}
-  .skeleton{height:86px; border-radius:var(--radius); background:var(--surface2); border:1px solid var(--line); animation:pulse 1.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* ---------- 레이아웃 ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px;padding-bottom:56px;align-items:start}
+@media (min-width:1080px){ .layout{grid-template-columns:minmax(0,1fr) 350px;gap:32px;padding-top:32px} }
+.col-main{min-width:0;display:flex;flex-direction:column;gap:26px}
+.col-side{display:none}
+@media (min-width:1080px){ .col-side{display:block;position:sticky;top:90px} }
 
-  footer{margin-top:6px; display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--ink3); line-height:1.5}
-  footer b{color:var(--ink2); font-weight:700}
+/* ---------- 섹션 ---------- */
+.sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec-head h2{font-size:1.04rem;letter-spacing:-.01em}
+.sec-head .count{font-size:.72rem;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 8px}
+.sec-head .note{font-size:.78rem;color:var(--ink-3);margin-left:auto}
+@media (max-width:600px){ .sec-head .note{flex-basis:100%;margin-left:0} }
 
-  /* 등록 시트 */
-  .sheet{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(10,20,15,.45); padding:0}
-  @media (min-width:600px){ .sheet{align-items:center; padding:20px} }
-  .sheet-in{width:100%; max-width:460px; background:var(--bg2); border-radius:20px 20px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:11px; box-shadow:0 -10px 40px rgba(0,0,0,.3)}
-  @media (min-width:600px){ .sheet-in{border-radius:20px} }
-  .sheet-in h2{margin:0; font-size:15px}
-  .sheet-in p{margin:0; font-size:12px; color:var(--ink2)}
-  .field{display:flex; flex-direction:column; gap:4px}
-  .field label{font-size:11.5px; font-weight:700; color:var(--ink2)}
-  .field input{border:1px solid var(--line2); background:var(--surface); border-radius:10px; padding:10px 11px; font-size:14px; color:var(--ink); outline:none}
-  .field input:focus{border-color:var(--accent)}
-  .sheet-actions{display:flex; gap:8px; margin-top:2px}
-  .btn{flex:1 1 0; min-height:44px; border-radius:12px; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
-  .btn.primary{background:var(--accent); color:var(--accentink)}
-  .btn.ghost{background:var(--surface2); color:var(--ink2); border:1px solid var(--line)}
-  .toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#132a20; color:#eafff6; font-size:13px; padding:10px 16px; border-radius:999px; z-index:60; box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
+
+/* ---------- 단지 카드 ---------- */
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);
+  padding:14px 14px 13px;display:flex;flex-direction:column;gap:11px;min-width:0;cursor:pointer;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.cc:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-2)}
+.cc.is-active{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,92,255,.14),var(--shadow)}
+.cc-head{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.cc-title{min-width:0;flex:1 1 auto}
+.cc-title h3{font-size:1.02rem;font-weight:800;letter-spacing:-.015em}
+.cc-meta{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.78rem;color:var(--ink-3)}
+.cc-meta span{white-space:nowrap}
+.cc-meta b{color:var(--ink-2);font-weight:700}
+.star{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ink-3);border:1px solid transparent}
+.star:hover{background:var(--surface-2);color:var(--ink-2)}
+.star[aria-pressed="true"]{color:#c8892b;background:#fdf5e7;border-color:#f0dcb4}
+.star svg{width:20px;height:20px}
+
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;
+  border-radius:13px;font-size:.84rem;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.2;
+  padding:7px 4px;border:1px solid transparent;transition:filter .12s,transform .1s}
+.go small{font-size:.65rem;font-weight:700;letter-spacing:0;opacity:.9}
+.go:active{transform:translateY(1px)}
+.go.nv{background:var(--naver);color:var(--naver-ink)}
+.go.hg{background:var(--hg);color:#fff}
+.go.as{background:var(--asil);color:#fff}
+.go.soft.nv{background:var(--naver-soft);color:var(--naver-soft-ink);border-color:#c6ecd6}
+.go.soft.hg{background:var(--hg-soft);color:var(--hg-soft-ink);border-color:#d5d9f3}
+.go.soft.as{background:var(--asil-soft);color:var(--asil-soft-ink);border-color:#d3d8fb}
+.go:hover{filter:brightness(1.04)}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:1px}
+.reg{font-size:.75rem;font-weight:700;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;border-radius:8px}
+.reg:hover{color:var(--brand)}
+.cc-state{font-size:.7rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.cc-state.full{color:var(--money)}
+
+/* ---------- 최근 본 단지 ---------- */
+.recent{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.recent .chip{flex:none}
+
+/* ---------- 빈 상태 · 스켈레톤 ---------- */
+.empty{border:1px dashed var(--line-2);border-radius:var(--radius-sm);background:var(--surface-2);padding:20px 18px;
+  color:var(--ink-3);font-size:.86rem;text-align:center;line-height:1.6}
+.empty b{color:var(--ink-2)}
+.skel{height:150px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--line);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ---------- 데스크톱 비교 패널 ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden}
+.panel-top{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcff,#fff)}
+.eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.03em;color:var(--brand);background:var(--brand-soft);
+  padding:4px 9px;border-radius:8px;margin-bottom:9px}
+.panel-top h2{font-size:1.16rem;letter-spacing:-.02em;line-height:1.3}
+.panel-meta{margin:6px 0 0;font-size:.8rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:2px 10px}
+.panel-meta b{color:var(--ink-2)}
+.panel-body{padding:6px 20px 18px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.prow:last-of-type{border-bottom:0}
+.prow-main{min-width:0}
+.prow-name{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:800}
+.prow-name .sw{width:9px;height:9px;border-radius:3px;flex:none}
+.prow-name .sw.nv{background:var(--naver)} .prow-name .sw.hg{background:var(--hg)} .prow-name .sw.as{background:var(--asil)}
+.prow-url{margin:2px 0 0;font-size:.72rem;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prow-go{align-self:center;display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:11px;
+  font-size:.82rem;font-weight:800;background:var(--brand-soft);color:var(--brand);border:1px solid #d3e0ff}
+.prow-go:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.prow-go.direct{background:var(--money-soft);color:#05704f;border-color:#bfe9d8}
+.prow-go.direct:hover{background:var(--money);color:#fff}
+.badge{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3)}
+.badge.ok{background:var(--money-soft);border-color:#c8ecdd;color:#05704f}
+.panel-actions{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;
+  font-size:.88rem;font-weight:800;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 14px 26px -18px rgba(27,92,255,.9)}
+.btn.primary:hover{background:var(--brand-dark)}
+.btn.ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink-2)}
+.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.panel-hint{margin:14px 0 0;padding:11px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);
+  font-size:.74rem;color:var(--ink-3);line-height:1.6}
+.panel-hint kbd{font-family:ui-monospace,Menlo,monospace;font-size:.7rem;font-weight:700;background:#fff;border:1px solid var(--line-2);
+  border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink-2)}
+.panel-empty{padding:22px 20px 24px}
+.panel-empty h2{font-size:.98rem;margin-bottom:6px}
+.panel-empty p{margin:0;font-size:.82rem;color:var(--ink-3);line-height:1.65}
+
+/* ---------- 안내 카드 ---------- */
+.features{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){ .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} }
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 16px 15px;box-shadow:var(--shadow-soft)}
+.feature .ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);margin-bottom:8px}
+.feature .ico svg{width:17px;height:17px}
+.feature strong{display:block;font-size:.9rem;margin-bottom:3px}
+.feature span{font-size:.79rem;color:var(--ink-3);line-height:1.6}
+
+/* ---------- 푸터 ---------- */
+.site-foot{margin-top:12px;background:#0c1526;color:#a7b5cc}
+.foot-in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;padding-top:38px;padding-bottom:24px}
+.site-foot .brand{color:#fff;font-size:1rem}
+.site-foot .brand small{color:#7d8ca6}
+.site-foot p{font-size:.8rem;line-height:1.7;margin:12px 0 0;color:#8c9ab2}
+.foot-col h3{font-size:.72rem;letter-spacing:.06em;color:#7d8ca6;text-transform:uppercase;margin-bottom:10px}
+.foot-col a{display:block;color:#c7d3e5;font-size:.84rem;padding:3px 0}
+.foot-col a:hover{color:#fff}
+.foot-bottom{border-top:1px solid #1c2942;padding:16px 0 26px;font-size:.74rem;color:#6f7f99;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+@media (max-width:760px){ .foot-in{grid-template-columns:1fr 1fr;gap:22px;padding-top:30px} .site-foot .brand-col{grid-column:1/-1} .foot-bottom{flex-direction:column} }
+
+/* ---------- 번호 등록 시트 ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,40,.48)}
+@media (min-width:600px){ .sheet{align-items:center;padding:20px} }
+.sheet-in{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;
+  padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 -10px 40px rgba(9,17,33,.3)}
+@media (min-width:600px){ .sheet-in{border-radius:20px} }
+.sheet-in h2{font-size:1.02rem}
+.sheet-in .sub{margin:0;font-size:.8rem;color:var(--ink-3);line-height:1.6}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.76rem;font-weight:800;color:var(--ink-2)}
+.field label em{font-style:normal;font-weight:600;color:var(--ink-3);margin-left:4px}
+.field input{border:1px solid var(--line-2);background:var(--surface-2);border-radius:11px;padding:12px 12px;font-size:.95rem;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(27,92,255,.12)}
+.sheet-actions{display:flex;gap:9px;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;
+  background:#13233d;color:#eaf1ff;font-size:.84rem;font-weight:600;padding:11px 16px;border-radius:999px;
+  box-shadow:0 12px 30px rgba(9,17,33,.35);max-width:88vw;text-align:center}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important;scroll-behavior:auto !important} }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">본문으로 바로 가기</a>
 
-  <header class="plaque">
-    <div class="plaque-top">
-      <span class="kicker">APT · 3-WAY SHORTCUT</span>
-      <span class="dots" aria-hidden="true"><i class="dn"></i><i class="dh"></i><i class="da"></i></span>
-    </div>
-    <h1>부동산 3사 바로가기</h1>
-    <p>단지 이름을 한 번만 넣으면 <b>네이버 부동산 · 호갱노노 · 아실</b>의 같은 단지 페이지를 한 번에 엽니다.</p>
-  </header>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="https://moneysem.net/">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니셈<small>부동산 3사 바로가기</small></span>
+    </a>
+    <nav class="nav" aria-label="머니셈 계산기">
+      <a href="./" aria-current="page">3사 바로가기</a>
+      <a href="https://moneysem.net/salary.html">연봉 실수령액</a>
+      <a href="https://moneysem.net/parking.html">예적금 이자</a>
+      <a href="https://moneysem.net/loan.html">대출 이자</a>
+      <a href="https://moneysem.net/severance.html">퇴직금</a>
+    </nav>
+    <a class="head-cta" href="#saved-sec">관심 단지 <span class="n" id="saved-count">0</span></a>
+  </div>
+</header>
 
-  <div>
-    <div class="searchbox">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false"
-             placeholder="단지 이름 (예: 도램마을13단지, 반포자이)" aria-label="단지 이름 검색">
-      <button class="clear" id="clear" hidden aria-label="지우기">✕</button>
+<main id="main">
+  <section class="wrap hero">
+    <span class="hero-badge"><span class="dot" aria-hidden="true"></span>모바일 우선 · Android는 설치된 앱으로 바로 열립니다</span>
+    <h1>단지 이름 하나로,<br><span class="hl">세 곳을 한 번에</span></h1>
+    <p class="lede">네이버 부동산 · 호갱노노 · 아실에서 같은 단지를 각각 찾을 필요 없이, 한 번 검색하고 세 곳 중 원하는 곳을 눌러 바로 엽니다. 검색한 단지는 이 브라우저에만 기억합니다.</p>
+
+    <div class="searchbar">
+      <form class="search" id="search-form" role="search" onsubmit="return false">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <label class="sr-only" for="q">단지 이름 검색</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder="단지 이름 (예: 도램마을13단지, 반포자이)" aria-describedby="search-help">
+        <button class="clear" id="clear" type="button" hidden aria-label="검색어 지우기">✕</button>
+      </form>
+      <p id="search-help" class="sr-only">두 글자 이상 입력하면 호갱노노 실시간 검색과 저장된 3사 번호에서 찾습니다. 아래로 이동은 방향키, 사이트 열기는 1, 2, 3 키입니다.</p>
+      <div class="quick" id="quick">
+        <span class="lbl">빠른 검색</span>
+        <button class="chip" type="button" data-q="도램마을13단지">도램13단지</button>
+        <button class="chip" type="button" data-q="반포자이">반포자이</button>
+        <button class="chip" type="button" data-q="헬리오시티">헬리오시티</button>
+        <button class="chip" type="button" data-q="은마">은마</button>
+        <button class="chip" type="button" data-q="올림픽파크포레온">올림픽파크포레온</button>
+      </div>
     </div>
-    <div class="quick" id="quick" style="margin-top:8px">
-      <span class="lbl">바로가기</span>
-      <button class="chip" data-q="도램마을13단지">도램13단지</button>
-      <button class="chip" data-q="반포자이">반포자이</button>
-      <button class="chip" data-q="헬리오시티">헬리오시티</button>
-      <button class="chip" data-q="해밀마을1단지">해밀1단지</button>
+  </section>
+
+  <div class="wrap layout">
+    <div class="col-main">
+
+      <section class="sec" id="result-sec" aria-labelledby="result-h">
+        <div class="sec-head">
+          <h2 id="result-h">검색 결과</h2>
+          <span class="count" id="result-count" aria-live="polite">0</span>
+          <span class="note" id="result-note"></span>
+        </div>
+        <div class="cards" id="result-cards"></div>
+        <div class="empty" id="result-empty">단지 이름을 두 글자 이상 넣어 보세요. 호갱노노에서 실시간으로 찾아 3사 링크를 만들고, 저장된 단지는 3사 번호까지 바로 연결합니다.</div>
+      </section>
+
+      <section class="sec" id="saved-sec" aria-labelledby="saved-h" hidden>
+        <div class="sec-head">
+          <h2 id="saved-h">관심 단지</h2>
+          <span class="count" id="saved-num">0</span>
+          <span class="note">별을 누르면 여기에 담깁니다 · 이 브라우저에만 저장</span>
+        </div>
+        <div class="cards" id="saved-cards"></div>
+      </section>
+
+      <section class="sec" id="recent-sec" aria-labelledby="recent-h" hidden>
+        <div class="sec-head">
+          <h2 id="recent-h">최근 본 단지</h2>
+          <span class="note">최근에 연 단지 8곳 · 눌러서 다시 찾기</span>
+        </div>
+        <div class="recent" id="recent-list"></div>
+      </section>
+
+      <section class="features" aria-label="이용 안내">
+        <div class="feature">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.6h2"/></svg></span>
+          <strong>Android는 앱으로 바로</strong>
+          <span>호갱노노는 앱 링크로, 네이버 부동산은 네이버페이 앱으로, 아실은 아실 앱으로 열립니다. 앱이 없으면 같은 단지의 웹 페이지가 열립니다.</span>
+        </div>
+        <div class="feature">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><path d="M17.5 15.5 20 18l-2.5 2.5"/></svg></span>
+          <strong>번호는 한 번만 등록</strong>
+          <span>네이버 부동산과 아실은 단지 고유번호가 있어야 정확한 페이지로 갑니다. 번호를 모르면 검색 결과로 열리고, ‘번호 등록’에 한 번만 넣어 두면 다음부터 바로 연결됩니다.</span>
+        </div>
+        <div class="feature">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></span>
+          <strong>넓은 화면은 비교에</strong>
+          <span>태블릿·PC에서는 단지를 고르면 오른쪽 패널에 세 사이트의 연결 상태와 주소가 나란히 정리됩니다. 키보드 방향키로 단지를 넘기고 1·2·3으로 열 수 있습니다.</span>
+        </div>
+      </section>
+    </div>
+
+    <aside class="col-side" aria-label="선택한 단지 비교">
+      <div class="panel" id="panel">
+        <div id="panel-empty" class="panel-empty">
+          <span class="eyebrow">비교 패널</span>
+          <h2>단지를 고르면 세 곳을 나란히</h2>
+          <p>왼쪽 결과에서 카드를 누르거나 방향키로 옮겨 보세요. 세 사이트의 연결 상태와 주소, 남은 번호 등록까지 한 곳에서 확인하고 바로 열 수 있습니다.</p>
+          <p class="panel-hint"><kbd>/</kbd> 검색 · <kbd>↑</kbd><kbd>↓</kbd> 단지 이동 · <kbd>1</kbd> 네이버 · <kbd>2</kbd> 호갱노노 · <kbd>3</kbd> 아실 · <kbd>Esc</kbd> 해제</p>
+        </div>
+        <div id="panel-body" hidden>
+          <div class="panel-top">
+            <span class="eyebrow">선택한 단지</span>
+            <h2 id="p-name">—</h2>
+            <p class="panel-meta" id="p-meta"></p>
+          </div>
+          <div class="panel-body">
+            <div id="p-rows"></div>
+            <div class="panel-actions">
+              <button class="btn ghost" id="p-register" type="button">번호 등록</button>
+              <button class="btn primary" id="p-openall" type="button">3사 모두 열기</button>
+            </div>
+            <p class="panel-hint"><kbd>/</kbd> 검색 · <kbd>↑</kbd><kbd>↓</kbd> 단지 이동 · <kbd>1</kbd> 네이버 · <kbd>2</kbd> 호갱노노 · <kbd>3</kbd> 아실 · <kbd>Esc</kbd> 해제</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="brand-col">
+        <a class="brand" href="https://moneysem.net/"><span class="brand-mark" aria-hidden="true">₩</span><span>머니셈<small>부동산 3사 바로가기</small></span></a>
+        <p>집을 알아볼 때 쓰는 세 서비스를 한 화면에 모은 바로가기입니다. 단지 정보는 각 사이트의 공개 검색 결과에서 가져오고, 가격·시세는 각 사이트에서 확인하세요.</p>
+      </div>
+      <div class="foot-col">
+        <h3>머니셈 계산기</h3>
+        <a href="https://moneysem.net/salary.html">연봉 실수령액</a>
+        <a href="https://moneysem.net/parking.html">예적금 이자</a>
+        <a href="https://moneysem.net/loan.html">대출 이자</a>
+        <a href="https://moneysem.net/severance.html">퇴직금</a>
+      </div>
+      <div class="foot-col">
+        <h3>안내</h3>
+        <a href="https://moneysem.net/rates.html">2026 요율표</a>
+        <a href="https://moneysem.net/privacy.html">개인정보처리방침</a>
+        <a href="https://moneysem.net/about.html">머니셈 소개</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>단지 번호·관심 단지는 이 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다.</span>
+      <span id="build">3사 번호 데이터 불러오는 중…</span>
     </div>
   </div>
-
-  <section class="sec" id="saved-sec">
-    <div class="sec-head">
-      <h2>관심 단지</h2>
-      <span class="count" id="saved-count">0</span>
-      <span class="note">별을 누르면 여기에 담깁니다 · 이 브라우저에만 저장</span>
-    </div>
-    <div class="cards" id="saved-cards"></div>
-  </section>
-
-  <section class="sec" id="result-sec">
-    <div class="sec-head">
-      <h2>검색 결과</h2>
-      <span class="count" id="result-count">0</span>
-      <span class="note" id="result-note"></span>
-    </div>
-    <div class="cards" id="result-cards"></div>
-    <div class="empty" id="result-empty">단지 이름을 넣어 보세요. 호갱노노에서 실시간으로 찾아 3사 링크를 만듭니다.</div>
-  </section>
-
-  <footer>
-    <div><b>링크 안내</b> · 호갱노노는 이름으로 바로 찾아 주고, 네이버 부동산과 아실은 단지 고유번호가 있어야 정확한 페이지로 갑니다. 번호를 모르는 단지는 그 사이트의 검색 결과로 연결됩니다. 카드 아래 <b>번호 등록</b>을 눌러 한 번만 넣어 두면 다음부터 바로 열립니다.</div>
-    <div><b>앱 열기</b> · Android 휴대폰·태블릿에서는 세 곳 모두 앱이 설치돼 있으면 앱으로, 없으면 웹으로 열립니다. (네이버는 네이버페이 앱, 아실은 아실 앱)</div>
-    <div>이 페이지는 개인용 바로가기 도구이며, 단지 정보는 각 사이트의 공개 검색 결과에서 가져옵니다. 가격·시세는 각 사이트에서 확인하세요.</div>
-    <div id="build"></div>
-  </footer>
-</div>
+</footer>
 
 <div class="sheet" id="sheet" hidden>
-  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-describedby="sheet-desc">
     <h2 id="sheet-title">단지 번호 등록</h2>
-    <p id="sheet-desc">각 사이트에서 이 단지를 연 뒤 주소에 있는 번호를 붙여넣으세요. 비워 두면 검색 링크로 열립니다.</p>
-    <div class="field"><label for="f-naver">네이버 부동산</label><input id="f-naver" placeholder="주소 또는 번호 (예: 133150)" autocomplete="off"></div>
-    <div class="field"><label for="f-hogang">호갱노노</label><input id="f-hogang" placeholder="주소 또는 코드 (예: 4ZWa3)" autocomplete="off"></div>
-    <div class="field"><label for="f-asil">아실</label><input id="f-asil" placeholder="주소 또는 번호 (예: 20301629)" autocomplete="off"></div>
+    <p class="sub" id="sheet-desc">각 사이트에서 이 단지를 연 뒤 주소에 있는 번호를 붙여넣으세요. 비워 두면 그 사이트의 검색 결과로 열립니다. 입력한 값은 이 브라우저에만 저장됩니다.</p>
+    <div class="field"><label for="f-naver">네이버 부동산 <em>complexes/ 뒤 숫자</em></label><input id="f-naver" placeholder="예: 133150" autocomplete="off" inputmode="numeric"></div>
+    <div class="field"><label for="f-hogang">호갱노노 <em>apt/ 뒤 코드</em></label><input id="f-hogang" placeholder="예: 4ZWa3" autocomplete="off"></div>
+    <div class="field"><label for="f-asil">아실 <em>apt= 뒤 숫자</em></label><input id="f-asil" placeholder="예: 20301629" autocomplete="off" inputmode="numeric"></div>
     <div class="sheet-actions">
-      <button class="btn ghost" id="sheet-cancel">취소</button>
-      <button class="btn primary" id="sheet-save">저장</button>
+      <button class="btn ghost" id="sheet-cancel" type="button">취소</button>
+      <button class="btn primary" id="sheet-save" type="button">저장</button>
     </div>
   </div>
 </div>
@@ -229,6 +436,7 @@
 (function () {
   "use strict";
 
+  /* ---------- 3사 번호 파싱 ---------- */
   var NA = function (id) { var m = String(id).match(/complexes\/(\d+)/) || String(id).match(/^(\d+)$/); return m ? m[1] : ""; };
   var HNG = function (v) {
     v = String(v || "").trim();
@@ -241,9 +449,10 @@
     return m ? m[1] : "";
   };
 
+  /* ---------- 이름 매칭 ---------- */
   function norm(s) {
     return String(s || "").toLowerCase().replace(/\([^)]*\)/g, "")
-      .replace(/[\s·.\-_~,·]/g, "").replace(/아파트$/, "");
+      .replace(/[\s·.\-_~,]/g, "").replace(/아파트$/, "");
   }
   function core(s) { return norm(s).replace(/마을/g, ""); }
   function tokens(s) {
@@ -262,7 +471,8 @@
     return 0;
   }
 
-  var LSK = "apthub.saved.v1", LOK = "apthub.ids.v1";
+  /* ---------- 저장소 ---------- */
+  var LSK = "apthub.saved.v1", LOK = "apthub.ids.v1", LRK = "apthub.recent.v1";
   function load(key, dflt) {
     try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? dflt : v; } catch (e) { return dflt; }
   }
@@ -270,30 +480,22 @@
 
   var saved = load(LSK, null);
   var overrides = load(LOK, {});
+  var recent = load(LRK, []);
   var SEED = [];
-  var seedReady = false;
+  var results = [];
+  var active = -1;
 
   var $ = function (id) { return document.getElementById(id); };
-  var qEl = $("q"), resultCards = $("result-cards"), savedCards = $("saved-cards");
-  var resultEmpty = $("result-empty"), resultCount = $("result-count"), savedCount = $("saved-count");
-  var resultNote = $("result-note");
-
-  function linkFor(item, kind) {
-    var ov = overrides[norm(item.n)] || {};
-    var id = ov[kind] || (kind === "na" ? item.na : kind === "hn" ? item.hn : item.as);
-    return id || "";
-  }
+  var qEl = $("q");
+  var resultCards = $("result-cards"), savedCards = $("saved-cards");
+  var resultEmpty = $("result-empty"), resultCount = $("result-count"), resultNote = $("result-note");
   var IS_ANDROID = /Android/i.test(navigator.userAgent || "");
 
-  // Android 앱으로 열기: intent://...#Intent;...;S.browser_fallback_url=웹주소;end
-  // 앱이 설치돼 있으면 앱으로, 없으면(또는 앱이 링크를 처리하지 못하면) 브라우저가 웹 주소로 넘긴다.
-  // - 네이버 부동산: 2024-11 네이버 부동산 앱이 종료되고 네이버페이 앱으로 통합됨(com.naverfin.payapp).
-  //   앱 딥링크 naverpayapp://inappbrowser?url=... 로 단지 페이지를 앱 안에서 연다.
-  //   단지 번호가 없을 때는 공식 링크 naverpayapp://showservicemenu?menuName=realestate 로 부동산 탭을 연다.
-  // - 아실: 아실 앱(kr.co.koreachart.city)이 웹 브라우저에서 받는 BROWSABLE 딥링크는
-  //   koreachart://login(앱 메인) 하나뿐이라 단지 번호까지 넘기지 못한다. 앱만 실행하고 없으면 웹으로 간다.
-  // - 호갱노노: hogangnono.com 에 검증된 Android App Links(.well-known/assetlinks.json)가 있어
-  //   https 링크 그대로 앱이 열리고, 앱이 없으면 웹이 열린다.
+  /* ---------- 3사 URL ---------- */
+  // Android 앱 열기: intent://...#Intent;...;S.browser_fallback_url=웹주소;end
+  //  - 네이버 부동산: 앱 종료(2024-11) 후 네이버페이 앱(com.naverfin.payapp)으로 통합.
+  //  - 아실: 앱 매니페스트의 BROWSABLE 딥링크가 koreachart://login 하나라 앱 메인만 열린다.
+  //  - 호갱노노: hogangnono.com 에 검증된 App Links 가 있어 https 링크를 그대로 쓴다.
   function intentFor(scheme, pkg, data, web) {
     return "intent://" + data + "#Intent;scheme=" + scheme + ";package=" + pkg +
       ";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" +
@@ -310,6 +512,11 @@
       return intentFor("koreachart", "kr.co.koreachart.city", "login", web);
     }
     return web;
+  }
+  function linkFor(item, kind) {
+    var ov = overrides[norm(item.n)] || {};
+    var id = ov[kind] || (kind === "na" ? item.na : kind === "hn" ? item.hn : item.as);
+    return id || "";
   }
   function urls(item) {
     var na = linkFor(item, "na"), hn = linkFor(item, "hn"), as = linkFor(item, "as");
@@ -329,88 +536,229 @@
       direct: { na: !!na, hn: !!hn, as: !!as }
     };
   }
+  function shortUrl(u) {
+    return String(u).replace(/^https?:\/\//, "").replace(/^intent:\/\//, "").split("#")[0].slice(0, 58);
+  }
 
+  /* ---------- 그리기 ---------- */
   var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6z" stroke-linejoin="round"></path></svg>';
   var STAR_ON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6z"></path></svg>';
 
-  function card(item) {
-    var u = urls(item);
-    var el = document.createElement("article");
-    el.className = "card";
-
-    var meta = [];
-    if (item.r) meta.push('<span>' + esc(item.r) + "</span>");
-    if (item.h) meta.push("<span><em>세대</em> " + item.h.toLocaleString("ko-KR") + "</span>");
-    if (item.y) meta.push("<span><em>준공</em> " + item.y + "</span>");
-
-    var key = norm(item.n);
-    var isSaved = (saved || []).some(function (s) { return norm(s.n) === key; });
-
-    el.innerHTML =
-      '<div class="card-top">' +
-        '<div class="card-t"><h3>' + esc(item.n) + '</h3><div class="meta">' + meta.join("") + "</div></div>" +
-        '<button class="star" aria-pressed="' + (isSaved ? "true" : "false") + '" aria-label="관심 단지 담기">' +
-          (isSaved ? STAR_ON : STAR) + "</button>" +
-      "</div>" +
-      '<div class="links">' +
-        go("na", "네이버", u.na, u.direct.na, u.app.na, u.web.na) +
-        go("hn", "호갱노노", u.hn, u.direct.hn, u.app.hn, u.web.hn) +
-        go("as", "아실", u.as, u.direct.as, u.app.as, u.web.as) +
-      "</div>" +
-      (u.direct.na && u.direct.hn && u.direct.as ? "" :
-        '<button class="register" data-reg="' + esc(item.n) + '">번호 등록 · 정확한 페이지로 열기</button>');
-
-    el.querySelector(".star").addEventListener("click", function () { toggleSave(item, this); });
-    var reg = el.querySelector(".register");
-    if (reg) reg.addEventListener("click", function () { openSheet(item); });
-    return el;
-  }
-
-  function go(kind, label, href, direct, isApp, web) {
-    var cls = kind === "na" ? "nv" : kind === "hn" ? "hg" : "as";
-    if (!direct) cls = "alt";
-    // intent:// 링크는 같은 탭에서 눌러야 브라우저가 사용자 동작(user gesture)으로 인정해 앱을 연다.
-    // 앱이 없으면 browser_fallback_url 로 이 탭이 웹 페이지로 넘어간다.
-    var attrs = isApp
-      ? ' data-site="' + kind + '" data-app="1" data-web="' + esc(web || "") + '"'
-      : ' target="_blank" rel="noopener noreferrer" data-site="' + kind + '"';
-    return '<a class="go ' + cls + '" href="' + esc(href) + '"' + attrs + '>' +
-      esc(label) + (direct ? "" : "<small>검색으로 열기</small>") + "</a>";
-  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
     });
   }
+  function num(n) { return n == null ? "" : Number(n).toLocaleString("ko-KR"); }
 
+  function metaLine(item) {
+    var out = [];
+    if (item.r) out.push("<span>" + esc(item.r) + "</span>");
+    if (item.h) out.push("<span><b>세대</b> " + num(item.h) + "</span>");
+    if (item.y) out.push("<span><b>준공</b> " + item.y + "</span>");
+    return out.join("");
+  }
+
+  function go(kind, label, u) {
+    var solid = u.direct[kind === "na" ? "na" : kind === "hn" ? "hn" : "as"];
+    var cls = (kind === "na" ? "nv" : kind === "hn" ? "hg" : "as") + (solid ? "" : " soft");
+    var href = kind === "na" ? u.na : kind === "hn" ? u.hn : u.as;
+    var web = kind === "na" ? u.web.na : kind === "hn" ? u.web.hn : u.web.as;
+    var app = u.app[kind];
+    // intent:// 링크는 같은 탭에서 눌러야 브라우저가 사용자 동작으로 인정한다(앱 없으면 fallback).
+    var attrs = app
+      ? ' href="' + esc(href) + '" data-site="' + kind + '" data-app="1"'
+      : ' href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" data-site="' + kind + '"';
+    return '<a class="go ' + cls + '"' + attrs + ' aria-label="' + esc(label) + '에서 열기' + (solid ? "" : " (검색 결과)") + '">' +
+      esc(label) + "<small>" + (solid ? (app ? "앱으로 열기" : "바로 열기") : "검색으로") + "</small></a>";
+  }
+
+  function isSaved(item) {
+    var key = norm(item.n);
+    return (saved || []).some(function (s) { return norm(s.n) === key; });
+  }
+
+  function card(item, idx) {
+    var u = urls(item);
+    var el = document.createElement("article");
+    el.className = "cc";
+    el.dataset.key = norm(item.n);
+    if (typeof idx === "number") el.dataset.idx = String(idx);
+    el.tabIndex = 0;
+    var allDirect = u.direct.na && u.direct.hn && u.direct.as;
+    el.innerHTML =
+      '<div class="cc-head">' +
+        '<div class="cc-title"><h3>' + esc(item.n) + '</h3><p class="cc-meta">' + metaLine(item) + "</p></div>" +
+        '<button class="star" type="button" aria-pressed="' + (isSaved(item) ? "true" : "false") +
+          '" aria-label="' + esc(item.n) + ' 관심 단지 담기">' + (isSaved(item) ? STAR_ON : STAR) + "</button>" +
+      "</div>" +
+      '<div class="links">' + go("na", "네이버", u) + go("hn", "호갱노노", u) + go("as", "아실", u) + "</div>" +
+      '<div class="cc-foot">' +
+        (allDirect
+          ? '<span class="cc-state full">3사 바로 연결</span>'
+          : '<button class="reg" type="button" data-reg="1">번호 등록</button><span class="cc-state">' + (u.direct.hn ? "호갱노노 바로 연결" : "검색으로 연결") + "</span>") +
+      "</div>";
+
+    el.querySelector(".star").addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleSave(item, this);
+    });
+    var reg = el.querySelector(".reg");
+    if (reg) reg.addEventListener("click", function (e) { e.stopPropagation(); openSheet(item); });
+    el.addEventListener("click", function (e) {
+      var a = e.target.closest("a.go");
+      if (a) remember(item);
+      select(item, el);
+    });
+    el.addEventListener("focus", function () { select(item, el); });
+    return el;
+  }
+
+  function renderSaved() {
+    saved = saved || [];
+    savedCards.innerHTML = "";
+    saved.forEach(function (s) { savedCards.appendChild(card(s)); });
+    var n = saved.length;
+    $("saved-num").textContent = n;
+    $("saved-count").textContent = n;
+    $("saved-sec").hidden = n === 0;
+  }
+
+  function renderRecent() {
+    var box = $("recent-list");
+    recent = recent || [];
+    box.innerHTML = "";
+    recent.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = r.n;
+      b.addEventListener("click", function () {
+        qEl.value = r.n;
+        search(r.n);
+        window.scrollTo({ top: $("result-sec").offsetTop - 80, behavior: "smooth" });
+      });
+      box.appendChild(b);
+    });
+    $("recent-sec").hidden = recent.length === 0;
+  }
+
+  function remember(item) {
+    var key = norm(item.n);
+    recent = (recent || []).filter(function (r) { return norm(r.n) !== key; });
+    recent.unshift({ n: item.n, r: item.r || "", a: item.a || "", h: item.h || null, y: item.y || null, hn: item.hn || null, na: item.na || null, as: item.as || null });
+    recent = recent.slice(0, 8);
+    save(LRK, recent);
+    renderRecent();
+  }
+
+  /* ---------- 비교 패널 ---------- */
+  function select(item, el) {
+    active = (typeof el !== "undefined" && el && el.dataset.idx) ? Number(el.dataset.idx) : active;
+    var cards = resultCards.querySelectorAll(".cc");
+    for (var i = 0; i < cards.length; i++) cards[i].classList.toggle("is-active", cards[i] === el);
+    renderPanel(item);
+  }
+  function renderPanel(item) {
+    var body = $("panel-body"), empty = $("panel-empty");
+    if (!item) { body.hidden = true; empty.hidden = false; return; }
+    empty.hidden = true; body.hidden = false;
+    $("p-name").textContent = item.n;
+    $("p-meta").innerHTML = metaLine(item);
+
+    var u = urls(item);
+    var rows = [
+      { k: "na", name: "네이버 부동산", web: u.web.na, direct: u.direct.na, host: "fin.land.naver.com" },
+      { k: "hn", name: "호갱노노", web: u.web.hn, direct: u.direct.hn, host: "hogangnono.com" },
+      { k: "as", name: "아실", web: u.web.as, direct: u.direct.as, host: "asil.kr" }
+    ];
+    $("p-rows").innerHTML = rows.map(function (r) {
+      var href = r.k === "na" ? u.na : r.k === "hn" ? u.hn : u.as;
+      var app = u.app[r.k];
+      var attrs = app ? ' href="' + esc(href) + '" data-site="' + r.k + '" data-app="1"'
+                      : ' href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" data-site="' + r.k + '"';
+      return '<div class="prow">' +
+        '<div class="prow-main">' +
+          '<div class="prow-name"><span class="sw ' + r.k + '" aria-hidden="true"></span>' + r.name + " " +
+            '<span class="badge ' + (r.direct ? "ok" : "") + '">' + (r.direct ? "직접 연결" : "검색") + "</span></div>" +
+          '<p class="prow-url">' + esc(shortUrl(r.web)) + "</p>" +
+        "</div>" +
+        '<a class="prow-go ' + (r.direct ? "direct" : "") + '"' + attrs + '>열기</a>' +
+      "</div>";
+    }).join("");
+    $("p-rows").querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { remember(item); });
+    });
+    $("p-register").onclick = function () { openSheet(item); };
+    $("p-openall").onclick = function () { openAll(item); };
+  }
+
+  function openSite(item, kind) {
+    var u = urls(item);
+    var href = kind === "na" ? u.na : kind === "hn" ? u.hn : u.as;
+    remember(item);
+    if (u.app[kind]) { window.location.href = href; }
+    else { var w = window.open(href, "_blank", "noopener"); if (!w) toast("브라우저가 새 탭을 막았습니다. 카드의 버튼을 눌러 주세요."); }
+  }
+  function openAll(item) {
+    var u = urls(item);
+    remember(item);
+    var opened = 0;
+    [u.na, u.hn, u.as].forEach(function (href) {
+      var w = window.open(href, "_blank", "noopener");
+      if (w) opened++;
+    });
+    if (opened < 3) toast("팝업이 막혀 " + opened + "곳만 열었습니다. 카드의 버튼을 눌러 주세요.");
+  }
+
+  function setActive(i) {
+    var cards = resultCards.querySelectorAll(".cc");
+    if (i < 0 || i >= cards.length) {
+      active = -1;
+      for (var j = 0; j < cards.length; j++) cards[j].classList.remove("is-active");
+      renderPanel(null);
+      return;
+    }
+    active = i;
+    for (var k = 0; k < cards.length; k++) cards[k].classList.toggle("is-active", k === i);
+    cards[i].scrollIntoView({ block: "nearest" });
+    renderPanel(results[i]);
+  }
+
+  /* ---------- 관심 단지 ---------- */
   function toggleSave(item, btn) {
     saved = saved || [];
     var key = norm(item.n);
     var i = saved.findIndex(function (s) { return norm(s.n) === key; });
-    if (i >= 0) { saved.splice(i, 1); } else { saved.unshift({ n: item.n, r: item.r, h: item.h, y: item.y, hn: item.hn, na: item.na, as: item.as }); }
+    if (i >= 0) { saved.splice(i, 1); }
+    else { saved.unshift({ n: item.n, r: item.r, a: item.a, h: item.h, y: item.y, hn: item.hn, na: item.na, as: item.as }); }
     save(LSK, saved);
     renderSaved();
-    btn.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
-    btn.innerHTML = i >= 0 ? STAR : STAR_ON;
+    if (btn) {
+      btn.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+      btn.innerHTML = i >= 0 ? STAR : STAR_ON;
+    }
     toast(i >= 0 ? "관심 단지에서 뺐습니다" : "관심 단지에 담았습니다");
   }
 
-  function renderSaved() {
-    savedCards.innerHTML = "";
-    saved = saved || [];
-    saved.forEach(function (s) { savedCards.appendChild(card(s)); });
-    savedCount.textContent = saved.length;
-    $("saved-sec").hidden = saved.length === 0;
-  }
+  /* ---------- 검색 ---------- */
+  var timer = null, seq = 0, lastLive = [], lastQuery = "";
 
-  // ---- 검색 ----
-  var timer = null, seq = 0, lastLive = [];
   function search(q) {
     q = (q || "").trim();
+    lastQuery = q;
+    document.body.classList.toggle("is-searching", q.length >= 2);
     $("clear").hidden = !q;
     if (q.length < 2) {
-      resultCards.innerHTML = ""; resultCount.textContent = "0"; resultEmpty.hidden = false;
-      resultNote.textContent = ""; return;
+      results = [];
+      resultCards.innerHTML = "";
+      resultCount.textContent = "0";
+      resultNote.textContent = "";
+      resultEmpty.hidden = false;
+      resultEmpty.innerHTML = "단지 이름을 두 글자 이상 넣어 보세요. 호갱노노에서 실시간으로 찾아 3사 링크를 만들고, 저장된 단지는 3사 번호까지 바로 연결합니다.";
+      active = -1;
+      renderPanel(null);
+      return;
     }
     resultEmpty.hidden = true;
 
@@ -448,30 +796,40 @@
   }
 
   function renderResults(mine, live) {
-    var seen = {};
-    var out = [];
+    var seen = {}, out = [];
     mine.forEach(function (it) { var k = core(it.n); if (!seen[k]) { seen[k] = 1; out.push(it); } });
     if (live && live.length) {
-      var dn = (qEl.value || "").trim();
+      var dn = lastQuery;
       live.forEach(function (it) {
         var seedHit = null;
         for (var i = 0; i < SEED.length; i++) { if (match(it.n, SEED[i].n) >= 3) { seedHit = SEED[i]; break; } }
         var merged = seedHit
-          ? { n: seedHit.n, r: it.r || seedHit.r, h: it.h || seedHit.h, y: it.y || seedHit.y,
+          ? { n: seedHit.n, r: it.r || seedHit.r, a: it.a || seedHit.a, h: it.h || seedHit.h, y: it.y || seedHit.y,
               hn: it.hn, na: seedHit.na, as: seedHit.as }
           : it;
         var key = core(merged.n);
         if (seen[key]) return;
-        if (match(dn, merged.n) < 2 && core(dn) !== core(merged.n)) return; // 검색어와 동떨어진 결과 제외
+        if (match(dn, merged.n) < 2 && core(dn) !== core(merged.n)) return;
         seen[key] = 1;
         out.push(merged);
       });
     }
+    out = out.slice(0, 14);
+    results = out;
     resultCards.innerHTML = "";
-    out.slice(0, 14).forEach(function (it) { resultCards.appendChild(card(it)); });
+    out.forEach(function (it, i) { resultCards.appendChild(card(it, i)); });
     resultCount.textContent = out.length;
     resultEmpty.hidden = out.length > 0;
-    if (!out.length) resultEmpty.textContent = "찾지 못했습니다. 단지 이름을 조금 더 넣어 보세요.";
+    if (!out.length) resultEmpty.innerHTML = "찾지 못했습니다. 단지 이름을 조금 더 넣어 보세요.";
+    active = -1;
+    if (out.length && document.documentElement.clientWidth >= 1080) {
+      active = 0;
+      var first = resultCards.querySelector(".cc");
+      if (first) first.classList.add("is-active");
+      renderPanel(out[0]);
+    } else {
+      renderPanel(null);
+    }
   }
 
   function shortRegion(addr) {
@@ -480,19 +838,26 @@
     return t.join(" ").replace("특별자치시", "").replace("특별시", "").replace("광역시", "").replace(/\s+/g, " ").trim();
   }
 
-  // ---- 번호 등록 시트 ----
-  var sheetItem = null;
+  /* ---------- 번호 등록 시트 ---------- */
+  var sheetItem = null, lastFocus = null;
   function openSheet(item) {
     sheetItem = item;
+    lastFocus = document.activeElement;
     var ov = overrides[norm(item.n)] || {};
-    $("sheet-desc").textContent = item.n + " · 각 사이트 주소에 있는 번호를 넣어 주세요.";
+    $("sheet-desc").textContent = item.n + " · 각 사이트 주소에 있는 번호를 붙여넣으세요. 비워 두면 그 사이트의 검색 결과로 열립니다.";
     $("f-naver").value = ov.na || item.na || "";
     $("f-hogang").value = ov.hn || item.hn || "";
     $("f-asil").value = ov.as || item.as || "";
     $("sheet").hidden = false;
-    setTimeout(function () { $("f-naver").focus(); }, 50);
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(function () { $("f-naver").focus(); }, 40);
   }
-  function closeSheet() { $("sheet").hidden = true; sheetItem = null; }
+  function closeSheet() {
+    $("sheet").hidden = true;
+    document.documentElement.style.overflow = "";
+    sheetItem = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
 
   $("sheet-cancel").addEventListener("click", closeSheet);
   $("sheet").addEventListener("click", function (e) { if (e.target === this) closeSheet(); });
@@ -514,37 +879,102 @@
 
   function toast(msg) {
     var t = document.createElement("div");
-    t.className = "toast"; t.textContent = msg;
+    t.className = "toast";
+    t.setAttribute("role", "status");
+    t.textContent = msg;
     document.body.appendChild(t);
-    setTimeout(function () { t.remove(); }, 1800);
+    setTimeout(function () { t.remove(); }, 2000);
   }
 
-  // ---- 이벤트 ----
+  /* ---------- 이벤트 ---------- */
   qEl.addEventListener("input", function () { search(qEl.value); });
+  $("search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (results.length) openSite(results[0], "na");
+  });
   $("clear").addEventListener("click", function () { qEl.value = ""; search(""); qEl.focus(); });
-  document.querySelectorAll(".quick .chip").forEach(function (b) {
-    b.addEventListener("click", function () { qEl.value = b.dataset.q; search(qEl.value); window.scrollTo({ top: $("result-sec").offsetTop - 12, behavior: "smooth" }); });
+  document.querySelectorAll("#quick .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      qEl.value = b.dataset.q;
+      search(qEl.value);
+      window.scrollTo({ top: $("result-sec").offsetTop - 80, behavior: "smooth" });
+    });
   });
 
-  // ---- 초기 데이터 ----
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    var tag = (t.tagName || "").toLowerCase();
+    var inField = tag === "input" || tag === "textarea" || t.isContentEditable;
+
+    // 번호 등록 시트가 열려 있으면 시트 안에서만 움직인다.
+    if (!$("sheet").hidden) {
+      if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+      else if (e.key === "Tab") trapTab(e);
+      return;
+    }
+    if (e.key === "Escape") {
+      if (inField) { qEl.value = ""; search(""); qEl.blur(); }
+      else if (active >= 0) setActive(-1);
+      return;
+    }
+    if (inField) {
+      if (e.key === "ArrowDown" && results.length) {
+        e.preventDefault(); qEl.blur();
+        setActive(active >= 0 ? Math.min(active + 1, results.length - 1) : 0);
+      }
+      return;
+    }
+    if (e.key === "/") { e.preventDefault(); qEl.focus(); return; }
+    if (!results.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      var n = active + (e.key === "ArrowDown" ? 1 : -1);
+      if (n < 0) n = 0;
+      if (n >= results.length) n = results.length - 1;
+      var target = resultCards.querySelectorAll(".cc")[n];
+      if (target) target.focus();
+      setActive(n);
+      return;
+    }
+    if (tag === "a" || tag === "button") return; // 링크·버튼의 기본 키 동작 유지
+    if (e.key === "Enter" && active >= 0) { e.preventDefault(); openSite(results[active], "na"); return; }
+    if (["1", "2", "3"].indexOf(e.key) >= 0 && active >= 0) {
+      e.preventDefault();
+      openSite(results[active], ["na", "hn", "as"][Number(e.key) - 1]);
+    }
+  });
+
+  // 시트 안에서 Tab이 밖으로 나가지 않게 한다.
+  function trapTab(e) {
+    var f = $("sheet").querySelectorAll("button, input, a[href]");
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- 초기 데이터 ---------- */
   fetch("data/complexes.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     SEED = (d.items || []).map(function (x) {
       return { n: x.n, r: x.r || "", a: x.a || "", h: x.h || null, y: x.y || null, hn: x.hn || null, na: x.na || null, as: x.as || null };
     });
-    seedReady = true;
     $("build").textContent = "3사 번호 데이터 " + (d.updated || "") + " 기준 · 단지 " + SEED.length + "곳";
     if (!saved) {
       var pick = ["도램13단지중흥S-클래스그린카운티", "반포자이", "헬리오시티"];
       saved = SEED.filter(function (x) { return pick.indexOf(x.n) > -1; }).map(function (x) {
-        return { n: x.n, r: x.r, h: x.h, y: x.y, hn: x.hn, na: x.na, as: x.as };
+        return { n: x.n, r: x.r, a: x.a, h: x.h, y: x.y, hn: x.hn, na: x.na, as: x.as };
       });
       save(LSK, saved);
     }
     renderSaved();
+    renderRecent();
+    resultEmpty.innerHTML = "단지 이름을 두 글자 이상 넣어 보세요. 호갱노노에서 실시간으로 찾아 3사 링크를 만들고, 저장된 단지는 3사 번호까지 바로 연결합니다.";
     search(qEl.value);
   }).catch(function () {
     renderSaved();
+    renderRecent();
     $("build").textContent = "번호 데이터를 읽지 못했습니다.";
+    resultEmpty.innerHTML = "번호 데이터를 읽지 못했습니다. 새로고침하거나 <a href=\"https://hogangnono.com\">호갱노노</a>에서 직접 찾아보세요.";
   });
 })();
 </script>
