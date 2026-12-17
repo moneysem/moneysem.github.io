@@ -205,6 +205,7 @@
 
   <footer>
     <div><b>링크 안내</b> · 호갱노노는 이름으로 바로 찾아 주고, 네이버 부동산과 아실은 단지 고유번호가 있어야 정확한 페이지로 갑니다. 번호를 모르는 단지는 그 사이트의 검색 결과로 연결됩니다. 카드 아래 <b>번호 등록</b>을 눌러 한 번만 넣어 두면 다음부터 바로 열립니다.</div>
+    <div><b>앱 열기</b> · Android 휴대폰·태블릿에서는 세 곳 모두 앱이 설치돼 있으면 앱으로, 없으면 웹으로 열립니다. (네이버는 네이버페이 앱, 아실은 아실 앱)</div>
     <div>이 페이지는 개인용 바로가기 도구이며, 단지 정보는 각 사이트의 공개 검색 결과에서 가져옵니다. 가격·시세는 각 사이트에서 확인하세요.</div>
     <div id="build"></div>
   </footer>
@@ -282,13 +283,49 @@
     var id = ov[kind] || (kind === "na" ? item.na : kind === "hn" ? item.hn : item.as);
     return id || "";
   }
+  var IS_ANDROID = /Android/i.test(navigator.userAgent || "");
+
+  // Android 앱으로 열기: intent://...#Intent;...;S.browser_fallback_url=웹주소;end
+  // 앱이 설치돼 있으면 앱으로, 없으면(또는 앱이 링크를 처리하지 못하면) 브라우저가 웹 주소로 넘긴다.
+  // - 네이버 부동산: 2024-11 네이버 부동산 앱이 종료되고 네이버페이 앱으로 통합됨(com.naverfin.payapp).
+  //   앱 딥링크 naverpayapp://inappbrowser?url=... 로 단지 페이지를 앱 안에서 연다.
+  //   단지 번호가 없을 때는 공식 링크 naverpayapp://showservicemenu?menuName=realestate 로 부동산 탭을 연다.
+  // - 아실: 아실 앱(kr.co.koreachart.city)이 웹 브라우저에서 받는 BROWSABLE 딥링크는
+  //   koreachart://login(앱 메인) 하나뿐이라 단지 번호까지 넘기지 못한다. 앱만 실행하고 없으면 웹으로 간다.
+  // - 호갱노노: hogangnono.com 에 검증된 Android App Links(.well-known/assetlinks.json)가 있어
+  //   https 링크 그대로 앱이 열리고, 앱이 없으면 웹이 열린다.
+  function intentFor(scheme, pkg, data, web) {
+    return "intent://" + data + "#Intent;scheme=" + scheme + ";package=" + pkg +
+      ";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" +
+      encodeURIComponent(web) + ";end";
+  }
+  function androidAppUrl(kind, web) {
+    if (kind === "na") {
+      if (/^https:\/\/fin\.land\.naver\.com\//.test(web)) {
+        return intentFor("naverpayapp", "com.naverfin.payapp", "inappbrowser?url=" + encodeURIComponent(web), web);
+      }
+      return intentFor("naverpayapp", "com.naverfin.payapp", "showservicemenu?menuName=realestate", web);
+    }
+    if (kind === "as") {
+      return intentFor("koreachart", "kr.co.koreachart.city", "login", web);
+    }
+    return web;
+  }
   function urls(item) {
     var na = linkFor(item, "na"), hn = linkFor(item, "hn"), as = linkFor(item, "as");
     var q = encodeURIComponent(item.n);
-    return {
+    var web = {
       na: na ? "https://fin.land.naver.com/complexes/" + na : "https://search.naver.com/search.naver?query=" + q + "%20%EB%B6%80%EB%8F%99%EC%82%B0",
       hn: hn ? "https://hogangnono.com/apt/" + hn : "https://hogangnono.com/search?q=" + q,
-      as: as ? "https://asil.kr/app/apt_info.jsp?apt=" + as : "https://asil.kr/app/area_list.jsp?os=pc",
+      as: as ? "https://asil.kr/app/apt_info.jsp?apt=" + as : "https://asil.kr/app/area_list.jsp?os=pc"
+    };
+    var app = IS_ANDROID ? { na: true, hn: false, as: true } : { na: false, hn: false, as: false };
+    return {
+      na: app.na ? androidAppUrl("na", web.na) : web.na,
+      hn: web.hn,
+      as: app.as ? androidAppUrl("as", web.as) : web.as,
+      web: web,
+      app: app,
       direct: { na: !!na, hn: !!hn, as: !!as }
     };
   }
@@ -316,9 +353,9 @@
           (isSaved ? STAR_ON : STAR) + "</button>" +
       "</div>" +
       '<div class="links">' +
-        go("na", "네이버", u.na, u.direct.na) +
-        go("hn", "호갱노노", u.hn, u.direct.hn) +
-        go("as", "아실", u.as, u.direct.as) +
+        go("na", "네이버", u.na, u.direct.na, u.app.na, u.web.na) +
+        go("hn", "호갱노노", u.hn, u.direct.hn, u.app.hn, u.web.hn) +
+        go("as", "아실", u.as, u.direct.as, u.app.as, u.web.as) +
       "</div>" +
       (u.direct.na && u.direct.hn && u.direct.as ? "" :
         '<button class="register" data-reg="' + esc(item.n) + '">번호 등록 · 정확한 페이지로 열기</button>');
@@ -329,10 +366,15 @@
     return el;
   }
 
-  function go(kind, label, href, direct) {
+  function go(kind, label, href, direct, isApp, web) {
     var cls = kind === "na" ? "nv" : kind === "hn" ? "hg" : "as";
     if (!direct) cls = "alt";
-    return '<a class="go ' + cls + '" href="' + href + '" target="_blank" rel="noopener noreferrer" data-site="' + kind + '">' +
+    // intent:// 링크는 같은 탭에서 눌러야 브라우저가 사용자 동작(user gesture)으로 인정해 앱을 연다.
+    // 앱이 없으면 browser_fallback_url 로 이 탭이 웹 페이지로 넘어간다.
+    var attrs = isApp
+      ? ' data-site="' + kind + '" data-app="1" data-web="' + esc(web || "") + '"'
+      : ' target="_blank" rel="noopener noreferrer" data-site="' + kind + '"';
+    return '<a class="go ' + cls + '" href="' + esc(href) + '"' + attrs + '>' +
       esc(label) + (direct ? "" : "<small>검색으로 열기</small>") + "</a>";
   }
   function esc(s) {

@@ -14,6 +14,21 @@
 | 네이버 부동산 | `data/complexes.json` 에 단지 id 가 있으면 `fin.land.naver.com/complexes/{id}`, 없으면 네이버 통합검색으로 연결합니다. |
 | 아실 | 같은 파일의 `apt` 번호가 있으면 `asil.kr/app/apt_info.jsp?apt={seq}`, 없으면 아실 지역 목록으로 연결합니다. |
 
+### Android 휴대폰·태블릿의 앱 우선 열기(2026-12-17 추가)
+
+Android 브라우저에서는 `intent://...#Intent;...;S.browser_fallback_url=<웹주소>;end` 형식으로 링크를 만듭니다.
+해당 앱이 설치돼 있으면 앱이 열리고, 없으면 `browser_fallback_url`의 웹 페이지가 열립니다.
+
+| 사이트 | 앱(패키지) | 앱 딥링크 | 앱이 없을 때 |
+| --- | --- | --- | --- |
+| 네이버 부동산 | 네이버페이 `com.naverfin.payapp` (2024-11 네이버 부동산 앱 종료·통합) | 단지 번호 있음: `naverpayapp://inappbrowser?url=<fin.land 단지 주소>` / 없음: `naverpayapp://showservicemenu?menuName=realestate` | `fin.land.naver.com` 또는 네이버 검색 |
+| 호갱노노 | `com.hogangnono.hogangnono` | `https://hogangnono.com/...` 그대로 (검증된 Android App Links, `assetlinks.json` 200) | 웹 페이지 그대로 |
+| 아실 | `kr.co.koreachart.city` | `koreachart://login` (앱 매니페스트의 유일한 BROWSABLE 딥링크, 앱 메인만 열림) | `asil.kr` 단지·지역 목록 |
+
+- 아실 앱은 웹에서 단지 번호를 받는 딥링크가 없어 앱 메인 화면까지만 열립니다.
+- intent 링크는 사용자 동작(user gesture)으로 인정되도록 새 탭이 아닌 같은 탭에서 엽니다.
+- iOS·데스크톱은 기존 `https://` 링크 그대로입니다.
+
 네이버 부동산과 아실은 교차 출처 요청을 막아 두어(CORS 미허용) 브라우저에서 직접 조회할 수 없습니다.
 그래서 두 사이트의 단지 번호는 미리 확인해 `data/complexes.json` 에 담아 두고, 없는 단지는 검색 페이지로 보냅니다.
 페이지 안의 **번호 등록**으로 한 번만 넣어 두면 그 브라우저에서 다음부터는 정확한 페이지로 바로 열립니다(로컬 저장).
