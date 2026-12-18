@@ -28,17 +28,18 @@
 
 ### Android 휴대폰·태블릿의 앱 열기
 
-Android 브라우저에서 네이버 부동산 링크만 `intent://...#Intent;...;S.browser_fallback_url=<웹주소>;end` 형식으로 만듭니다.
-네이버페이 앱이 설치돼 있으면 앱이 열리고, 없으면 `browser_fallback_url`의 웹 페이지가 열립니다.
+Android 브라우저에서 네이버 부동산·호갱노노 링크는 `intent://...#Intent;...;S.browser_fallback_url=<웹주소>;end` 형식으로 만듭니다.
+해당 앱이 설치돼 있으면 앱이 열리고, 없으면 `browser_fallback_url`의 웹 페이지가 열립니다.
 
 | 사이트 | 연결 방식 | 앱이 없거나 앱 연결이 안 될 때 |
 | --- | --- | --- |
 | 네이버 부동산 | `naverpayapp://inappbrowser?url=<fin.land 단지 주소>` (`com.naverfin.payapp`, 2024-11 네이버 부동산 앱 종료·통합). 번호가 없으면 `naverpayapp://showservicemenu?menuName=realestate` | `fin.land.naver.com` 또는 네이버 검색 |
-| 호갱노노 | `https://hogangnono.com/apt/{hash}` 그대로 (검증된 Android App Links, `assetlinks.json` 200 → 앱이 열림) | 웹 페이지 그대로 |
+| 호갱노노 | `intent://hogangnono.com/apt/{hash}#Intent;scheme=https;package=com.hogangnono.hogangnono;...;S.browser_fallback_url=<웹주소>;end` — 앱 매니페스트의 `VIEW/DEFAULT/BROWSABLE` 필터(scheme=https, host=hogangnono.com, autoVerify)로 앱이 같은 단지 URL을 받습니다. 번호가 없으면 `hogangnono.com/search?q=...` 도 같은 방식 | `https://hogangnono.com/apt/{hash}` (또는 검색) 웹 페이지 |
 | 아실 | Android 에서도 `https://asil.kr/app/apt_info.jsp?apt={seq}` **웹페이지로 바로** | `asil.kr` 지역 목록 |
 
+- 호갱노노는 검증된 App Links(`hogangnono.com/.well-known/assetlinks.json` 200, 앱 서명 SHA-256 일치)가 있지만, https 링크를 새 탭(`target="_blank"`)으로만 넘기면 브라우저·기기 상태에 따라 앱 대신 웹이 열릴 수 있어(2026-12-18 수정) **package 를 지정한 intent 로 같은 탭에서 앱을 직접 호출**합니다. 앱이 없으면 같은 단지의 웹 페이지로 fallback 됩니다.
 - 아실 앱은 웹에서 단지 번호를 받는 딥링크가 없고(`koreachart://login` 은 앱 메인만 열림), `asil.kr` 에 `assetlinks.json` 이 없어(App Links 미검증) https 링크로 앱이 열리지 않습니다. 그래서 아실 버튼은 intent 없이 단지 상세 웹페이지를 엽니다(카드 보조 문구는 Android 에서 “웹에서 열기”).
-- intent 링크는 사용자 동작(user gesture)으로 인정되도록 새 탭이 아닌 같은 탭에서 엽니다.
+- intent 링크는 사용자 동작(user gesture)으로 인정되도록 새 탭이 아닌 같은 탭에서 엽니다. Android 의 ‘3사 모두 열기’는 `window.open` 으로 앱 intent 를 띄울 수 없어, 웹 링크만 새 탭으로 열고 앱으로 여는 사이트는 버튼으로 하나씩 열도록 안내합니다.
 - iOS·데스크톱은 `https://` 링크 그대로입니다.
 
 네이버 부동산과 아실은 교차 출처 요청을 막아 두어(CORS 미허용) 브라우저에서 직접 조회할 수 없습니다.
