@@ -73,12 +73,12 @@
     <span class="eyebrow">예적금 · 이자</span>
     <h1>파킹통장·예적금 세후 이자 계산기</h1>
     <p class="lede">“50만 원까지 연 7%, 500만 원까지 연 2.8%, 초과분 연 0.1%”처럼 금액마다 금리가 다른 상품을 그대로 계산합니다. 실제 적용되는 실효 연이율과 세후 이자를 구간별로 확인하세요.</p>
-    <p class="updated">적용 기준: 일반과세 15.4% · 조합 예탁금 1.4%·5.9% · 비과세 0% · 최근 업데이트 2026-12-15 (조문 원문 링크 보강)</p>
+    <p class="updated">적용 기준: 일반과세 15.4% · 조합 예탁금 1.4%·5.9% · 비과세 0% · 최근 업데이트 2026-12-31 (구간별 금리 최대 4구간·1구간 단독 입력)</p>
   </header>
 
   <div class="calc-grid">
     <section class="card" id="parkingCalc" aria-label="예적금 이자 입력">
-      <div class="card-title">예치 조건 <span class="badge">구간 3단</span></div>
+      <div class="card-title">예치 조건 <span class="badge">최대 4구간</span></div>
 
       <div class="field">
         <label for="principal">예치 금액 (만원)</label>
@@ -120,38 +120,48 @@
       <div class="field">
         <span class="field-label">구간별 금리 <span class="opt">(상품 안내의 금액 구간 그대로)</span></span>
         <div class="tier-box">
-          <div class="tier-row">
-            <div class="field">
-              <label class="tier-label" for="limit1"><span class="n">1</span>상한 금액</label>
-              <div class="input-wrap sm"><input id="limit1" type="text" inputmode="numeric" data-comma value="50" autocomplete="off" /><span class="unit">만원</span></div>
+          <div class="tier-list" id="tierList">
+            <div class="tier-row">
+              <div class="field">
+                <label class="tier-label" for="limit1"><span class="n">1</span>상한 금액</label>
+                <div class="input-wrap sm"><input id="limit1" class="tier-limit" type="text" inputmode="numeric" data-comma value="50" autocomplete="off" placeholder="예: 1,000" /><span class="unit">만원</span></div>
+              </div>
+              <div class="field">
+                <label class="tier-label" for="rate1">연 금리</label>
+                <div class="input-wrap sm"><input id="rate1" class="tier-rate" type="text" inputmode="decimal" value="7" autocomplete="off" /><span class="unit">%</span></div>
+              </div>
+              <button type="button" class="tier-del" data-remove="0" aria-label="1구간 삭제" title="1구간 삭제">✕</button>
             </div>
-            <div class="field">
-              <label class="tier-label" for="rate1">연 금리</label>
-              <div class="input-wrap sm"><input id="rate1" type="text" inputmode="decimal" value="7" autocomplete="off" /><span class="unit">%</span></div>
+            <div class="tier-row">
+              <div class="field">
+                <label class="tier-label" for="limit2"><span class="n">2</span>상한 금액</label>
+                <div class="input-wrap sm"><input id="limit2" class="tier-limit" type="text" inputmode="numeric" data-comma value="500" autocomplete="off" placeholder="예: 1,000" /><span class="unit">만원</span></div>
+              </div>
+              <div class="field">
+                <label class="tier-label" for="rate2">연 금리</label>
+                <div class="input-wrap sm"><input id="rate2" class="tier-rate" type="text" inputmode="decimal" value="2.8" autocomplete="off" /><span class="unit">%</span></div>
+              </div>
+              <button type="button" class="tier-del" data-remove="1" aria-label="2구간 삭제" title="2구간 삭제">✕</button>
+            </div>
+            <div class="tier-row tier-last">
+              <div class="field">
+                <label class="tier-label"><span class="n">3</span>2구간 초과분</label>
+                <div class="input-wrap sm is-fixed"><input type="text" value="제한 없음" disabled tabindex="-1" aria-hidden="true" /></div>
+              </div>
+              <div class="field">
+                <label class="tier-label" for="rate3">연 금리</label>
+                <div class="input-wrap sm"><input id="rate3" class="tier-rate" type="text" inputmode="decimal" value="0.1" autocomplete="off" /><span class="unit">%</span></div>
+              </div>
+              <button type="button" class="tier-del" data-remove="2" aria-label="3구간 삭제" title="3구간 삭제">✕</button>
             </div>
           </div>
-          <div class="tier-row">
-            <div class="field">
-              <label class="tier-label" for="limit2"><span class="n">2</span>상한 금액</label>
-              <div class="input-wrap sm"><input id="limit2" type="text" inputmode="numeric" data-comma value="500" autocomplete="off" /><span class="unit">만원</span></div>
-            </div>
-            <div class="field">
-              <label class="tier-label" for="rate2">연 금리</label>
-              <div class="input-wrap sm"><input id="rate2" type="text" inputmode="decimal" value="2.8" autocomplete="off" /><span class="unit">%</span></div>
-            </div>
-          </div>
-          <div class="tier-row">
-            <div class="field">
-              <label class="tier-label"><span class="n">3</span>2구간 초과분</label>
-              <div class="input-wrap sm" style="background:#f1f4f9"><input type="text" value="제한 없음" disabled style="text-align:left;font-size:.9rem;font-weight:600;color:#75849c" /></div>
-            </div>
-            <div class="field">
-              <label class="tier-label" for="rate3">연 금리</label>
-              <div class="input-wrap sm"><input id="rate3" type="text" inputmode="decimal" value="0.1" autocomplete="off" /><span class="unit">%</span></div>
-            </div>
+          <div class="tier-tools">
+            <button type="button" class="tier-btn" id="tierAdd">+ 구간 추가</button>
+            <button type="button" class="tier-btn ghost" id="tierReset">구간 초기화</button>
           </div>
         </div>
-        <p class="hint">금리가 하나뿐인 상품은 1구간 상한에 예치금 이상을, 2구간은 0을 넣고 1구간 금리만 입력하면 됩니다.</p>
+        <p class="hint">구간은 최대 4개까지 추가·삭제할 수 있습니다. 마지막 구간은 상한 없이 남은 금액 전체에 적용되고, 1구간만 남기면 예치금 전액에 그 금리가 붙습니다.</p>
+        <p class="hint tier-info" id="tierInfo" role="status" hidden></p>
       </div>
 
       <div class="field">
@@ -197,6 +207,7 @@
           <tbody id="pTierTable"></tbody>
         </table>
       </div>
+      <dl class="kv" id="pTierCopy" hidden aria-hidden="true"></dl>
 
       <div class="note">
         일할 단리는 구간별 금액 × 연이율 × 일수 ÷ 365로 계산합니다(1개월은 365÷12를 반올림한 30일로 환산). 실제 은행은 매일의 최종잔액과 약정 일수로 정산하므로 몇 원 단위 차이가 날 수 있습니다.
@@ -211,11 +222,14 @@
         파킹통장 광고에 적힌 <strong>“연 7%”</strong>는 대개 50만 원까지만 적용됩니다. 1,000만 원을 넣으면 나머지 950만 원은 2.8%나 0.1% 같은
         다른 금리로 계산되기 때문에, 광고 금리를 전액에 곱하면 실제보다 큰 이자를 기대하게 됩니다. 머니셈은 예치금을 구간별로 쪼개
         <strong>각 구간에 해당 금리만</strong> 적용하고, 합산한 이자를 원금으로 나눠 실제 실효 연이율을 보여 줍니다.
+        구간은 최대 4개까지 넣을 수 있고, 1구간만 남기면 금리가 하나뿐인 상품처럼 예치금 전액에 그 금리가 적용됩니다.
       </p>
       <span class="formula">구간 1 이자 = min(예치금, 1구간 상한) × 1구간 금리 × 일수 ÷ 365
 구간 2 이자 = min(max(예치금 − 1구간 상한, 0), 2구간 상한 − 1구간 상한) × 2구간 금리 × 일수 ÷ 365
-구간 3 이자 = max(예치금 − 2구간 상한, 0) × 3구간 금리 × 일수 ÷ 365
-세전 이자 = 세 구간 이자의 합
+구간 3·4 이자 = 직전 상한을 넘는 구간 금액 × 그 구간 금리 × 일수 ÷ 365
+마지막 구간 이자 = max(예치금 − 직전 상한, 0) × 마지막 구간 금리 × 일수 ÷ 365
+  (구간이 1개뿐이면 예치금 전체에 1구간 금리를 곱합니다)
+세전 이자 = 활성 구간 이자의 합
 실효 연이율 = 세전 이자 ÷ 예치금 × 365 ÷ 일수</span>
 
       <h3>예시로 확인하기</h3>

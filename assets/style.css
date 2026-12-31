@@ -264,9 +264,31 @@ input[type="date"] { font-family: inherit; }
 .seg:has(input:focus-visible) { outline: 3px solid rgba(27, 92, 255, 0.25); outline-offset: 2px; }
 
 .tier-box { border: 1px dashed var(--line-2); border-radius: 14px; padding: 14px; background: #fbfcfe; min-width: 0; }
-.tier-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; margin-bottom: 10px; }
+.tier-row { display: grid; grid-template-columns: 1fr 1fr 30px; gap: 10px; align-items: end; margin-bottom: 10px; }
 .tier-row:last-child { margin-bottom: 0; }
 .tier-row .field { margin-bottom: 0; min-width: 0; }
+.tier-del {
+  width: 30px; height: 44px; padding: 0; display: grid; place-items: center;
+  font-family: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1;
+  color: var(--ink-3); background: var(--surface); border: 1px solid var(--line-2);
+  border-radius: 10px; cursor: pointer; transition: all 0.12s ease;
+}
+.tier-del:hover:not([disabled]) { color: #c2410c; border-color: #f0c4b4; background: #fff5f0; }
+.tier-del:focus-visible, .tier-btn:focus-visible { outline: 3px solid rgba(27, 92, 255, 0.25); outline-offset: 2px; }
+.tier-del[disabled] { opacity: 0.35; cursor: not-allowed; }
+.tier-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tier-btn {
+  font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--brand);
+  background: var(--brand-soft); border: 1px solid #c7d9ff; border-radius: 999px;
+  padding: 7px 13px; cursor: pointer; transition: all 0.12s ease;
+}
+.tier-btn:hover:not([disabled]) { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tier-btn.ghost { color: var(--ink-2); background: var(--surface); border-color: var(--line-2); }
+.tier-btn.ghost:hover { color: var(--ink); background: var(--surface-2); border-color: var(--line-2); }
+.tier-btn[disabled] { color: var(--ink-3); background: var(--surface-2); border-color: var(--line); cursor: not-allowed; }
+.tier-info { margin-top: 4px; color: var(--ink-2); }
+.input-wrap.is-fixed { background: #f1f4f9; }
+.input-wrap.is-fixed input { text-align: left; font-size: 0.9rem; font-weight: 600; color: #75849c; }
 .tier-label { font-size: 0.86rem; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
 .tier-label .n {
   width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft); color: var(--brand);
@@ -445,7 +467,8 @@ details.qa .a p:last-child { margin-bottom: 0; }
   .seg { padding: 10px 4px; font-size: 0.82rem; }
   .seg small { font-size: 0.66rem; }
   .field-row, .field-row-3 { grid-template-columns: 1fr; }
-  .tier-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tier-row { grid-template-columns: 1fr 1fr 28px; gap: 6px; }
+  .tier-del { width: 28px; height: 44px; }
   .tier-box { padding: 10px; }
   .input-wrap.sm { padding: 0 10px; }
   .input-wrap.sm .unit { font-size: 0.8rem; }
